@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <title>数学ノート — PDFビューア</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="数学ノート ホーム"><span class="brand-mark">∑</span><span>MATH<span class="brand-light"> / ARCHIVE</span></span></a>
+      <span class="top-note"><span class="status-dot"></span> PERSONAL STUDY SPACE</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>01</span> STUDY LIBRARY</div>
+        <h1>数学の、<span>手元に。</span></h1>
+        <p>講義資料をひらいて、今日の一問へ。</p>
+      </section>
+
+      <section class="workspace" aria-label="PDFビューア">
+        <aside class="sidebar">
+          <div class="sidebar-heading"><span>LIBRARY</span><span class="count">08 FILES</span></div>
+          <div class="file-groups" id="file-groups"></div>
+          <div class="sidebar-foot"><span class="tiny-star">✳</span><span>ひとつずつ、確かに。</span></div>
+        </aside>
+
+        <section class="viewer-panel">
+          <div class="viewer-toolbar">
+            <div class="crumb"><span>LIBRARY</span><span class="slash">/</span><span id="current-category">線形代数</span></div>
+            <a id="open-pdf" class="open-link" href="線形代数/senkeioyo_cs_08%20(1).pdf" target="_blank" rel="noreferrer">別タブで開く <span>↗</span></a>
+          </div>
+          <div class="pdf-stage" id="pdf-stage">
+            <div class="empty-state" id="empty-state"><div class="empty-icon">▤</div><strong>資料を選んでください</strong><span>左のライブラリからPDFを選択</span></div>
+            <iframe id="pdf-frame" title="選択したPDF" src="線形代数/senkeioyo_cs_08%20(1).pdf#zoom=70" loading="lazy"></iframe>
+          </div>
+          <div class="viewer-footer"><span class="file-indicator"><i></i> PDF DOCUMENT</span><span class="file-name" id="file-name">senkeioyo_cs_08 (1).pdf</span></div>
+        </section>
+      </section>
+
+      <section class="draw-section" aria-label="ツモ演出">
+        <div class="draw-copy"><div class="eyebrow"><span>02</span> A LITTLE SURPRISE</div><h2>気分転換に、<span>一ツモ。</span></h2><p>ボタンを押すと、タコ爆撃が始まります。</p></div>
+        <button id="tsumo-button" class="tsumo-button" type="button"><span class="button-spark">✳</span> ツモ！ <span class="button-arrow">↗</span></button>
+      </section>
+    </main>
+
+    <footer><span>STUDY AT YOUR OWN PACE</span><span>MADE FOR THE NEXT GOOD IDEA <b>✳</b></span></footer>
+  </div>
+  <div id="model-layer" class="model-layer" aria-hidden="true"><canvas id="model-canvas"></canvas><div id="model-message" class="model-message"></div></div>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.165.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.165.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
