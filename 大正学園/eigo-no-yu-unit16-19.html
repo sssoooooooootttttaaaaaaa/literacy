@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>英語の湯 — Unit 16〜19 テスト対策</title>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<style>
+  :root {
+    --bg: #F6F2E9;
+    --surface: #FFFDF8;
+    --surface-alt: #EFE8D8;
+    --border: #DDD3C0;
+    --ink: #241F1A;
+    --muted: #665D52;
+    --indigo: #1D3A5F;
+    --indigo-dark: #152B47;
+    --tile: #3B7A9E;
+    --vermilion: #B83B2B;
+    --moss: #2E6B4E;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  input, textarea, select, button { font-family: inherit; }
+  input, textarea, select { font-size: 16px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .header {
+    background: var(--indigo);
+    color: #FFFDF8;
+    border-bottom: 4px solid #C89B54;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+  }
+  .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary {
+    background: var(--indigo);
+    color: #FFFDF8;
+    border-color: var(--indigo);
+  }
+  .btn-primary:hover { background: var(--indigo-dark); }
+  .btn-header {
+    background: rgba(255,253,248,0.14);
+    color: #FFFDF8;
+    border-color: rgba(255,253,248,0.28);
+    min-height: 40px;
+    padding: 6px 12px;
+  }
+  .btn-header:hover { background: rgba(255,253,248,0.24); }
+  .btn-moss { background: var(--moss); color: #FFFDF8; border-color: var(--moss); }
+  .btn-vermilion { background: var(--vermilion); color: #FFFDF8; border-color: var(--vermilion); }
+  .tile-strip {
+    height: 10px;
+    background-image:
+      linear-gradient(90deg, rgba(59,122,158,0.22) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(59,122,158,0.22) 1px, transparent 1px);
+    background-size: 14px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 640px) {
+    .tabs { grid-template-columns: repeat(4, 1fr); }
+  }
+  .tab-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--indigo);
+    color: #FFFDF8;
+    border-color: var(--indigo);
+  }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .unit-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .unit-btn.active {
+    background: #E4EDF4;
+    color: var(--indigo);
+    border-color: var(--tile);
+  }
+  .stats-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--tile);
+    transition: width 0.2s ease;
+  }
+  .blank-input {
+    display: inline-block;
+    min-width: 120px;
+    max-width: 100%;
+    padding: 6px 10px;
+    margin: 3px 4px;
+    border: 2px solid var(--tile);
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .blank-input.ok { border-color: var(--moss); background: #EEF6F1; }
+  .blank-input.ng { border-color: var(--vermilion); background: #FDF1EF; }
+  .full-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .full-input:focus, .blank-input:focus {
+    outline: none;
+    border-color: var(--indigo);
+  }
+  .typing-diff { margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt); }
+  .typing-diff-title { margin-bottom:6px; font-size:12px; color:var(--muted); }
+  .typing-diff-line { font-size:17px; line-height:1.9; }
+  .diff-token { display:inline-block; margin:0 3px 3px 0; padding:0 3px; border-radius:3px; }
+  .diff-correct { color:#285a38; background:#dcebdc; }
+  .diff-wrong, .diff-missing { color:#912a22; background:#f4d9d4; text-decoration:underline wavy #b83b2b; }
+  .focus-diff { margin:-2px 4px 6px; font-size:13px; }
+  .word-tray {
+    min-height: 64px;
+    padding: 12px;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .word-chip {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .word-chip.placed {
+    background: var(--indigo);
+    color: #FFFDF8;
+    border-color: var(--indigo);
+  }
+  .word-chip:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table.sento-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.sento-table th, table.sento-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+  }
+  table.sento-table th {
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .feedback.ok { background: #EEF6F1; border-color: var(--moss); }
+  .feedback.ng { background: #FDF1EF; border-color: var(--vermilion); }
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 16, 12, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+  .sep { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+  .mode-nav { max-width:1320px; margin:14px auto 0; padding:0 16px; display:flex; gap:8px; }
+  .mode-nav button { min-height:40px; padding:7px 16px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font-weight:700; cursor:pointer; }
+  .mode-nav button.active { background:var(--indigo); color:white; border-color:var(--indigo); }
+  .wrap { max-width: 1320px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .wrap.taisho-mode { grid-template-columns: minmax(0, 1fr) 310px; }
+  .wrap > .card { min-width: 0; }
+  .taisho-panel { position: sticky; top: 12px; padding: 14px; }
+  .taisho-title { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }
+  .taisho-title h2 { margin:0; font-size:18px; color:var(--indigo); }
+  .taisho-toggle { display:flex; align-items:center; gap:5px; font-size:12px; }
+  .taisho-toggle input { accent-color:var(--vermilion); }
+  .taisho-sub { margin:4px 0 8px; color:var(--muted); font-size:12px; }
+  .taisho-board { position:relative; width:100%; border:3px double #9b7844; background:#f2ead9; overflow:hidden; }
+  #taishoCanvas { display:block; width:100%; height:auto; touch-action:none; }
+  .taisho-controls { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:12px; }
+  .taisho-reset { min-height:34px; padding:4px 9px; font-size:12px; }
+  .taisho-score { color:var(--muted); }
+  .taisho-score b { color:var(--vermilion); font-size:16px; }
+  .wrap:not(.taisho-mode) .taisho-panel { display:none; }
+  .wrap.gallery-mode { grid-template-columns:minmax(0,1fr); }
+  .wrap.gallery-mode #studyPanel, .wrap.gallery-mode .taisho-panel { display:none; }
+  .taisho-gallery { display:none; grid-column:1/-1; }
+  .wrap.gallery-mode .taisho-gallery { display:block; }
+  .student-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:14px; }
+  .student-card { min-width:0; border:1px solid var(--border); border-radius:10px; background:#fffdf8; padding:12px; text-align:center; }
+  .student-portrait { height:190px; display:flex; align-items:end; justify-content:center; overflow:hidden; }
+  .student-portrait img { display:block; max-width:100%; height:100%; object-fit:contain; }
+  .student-card h3 { margin:8px 0 2px; color:var(--indigo); font-size:15px; }
+  .student-card p { margin:3px 0; font-size:12px; color:var(--muted); }
+  @media (max-width: 900px) { .wrap.taisho-mode { grid-template-columns:1fr; } .taisho-panel { position:static; } .taisho-board { max-width:440px; margin:auto; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="4" width="28" height="24" rx="4" stroke="#FFFDF8" stroke-width="2"/>
+        <path d="M5 23 L13 11 L16 14 L19 11 L27 23 Z" fill="#FFFDF8" opacity="0.9"/>
+        <circle cx="23" cy="10" r="2.5" fill="#E39B47"/>
+      </svg>
+      <span>英語の湯（Unit 16〜19）</span>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-header" id="bgmToggle" aria-pressed="false">▶ 時代遅れを再生</button>
+      <button type="button" class="btn btn-header" id="openRefBtn">虎の巻（解説一覧）</button>
+      <button type="button" class="btn btn-header" id="openEditBtn">問題編集</button>
+    </div>
+  </div>
+</header>
+<audio id="studyBgm" src="jidaiokure.mp3" preload="none" loop></audio>
+<div class="tile-strip"></div>
+<nav class="mode-nav" aria-label="学習モード"><button type="button" class="active" id="normalModeBtn">通常モード</button><button type="button" id="taishoModeBtn">大正学園モード</button><button type="button" id="studentModeBtn">女学生紹介</button></nav>
+
+<main class="wrap">
+  <section class="card" id="studyPanel">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-mode="grammar">文法解説 穴埋め</button>
+      <button type="button" class="tab-btn" data-mode="reorder">並べ替え</button>
+      <button type="button" class="tab-btn" data-mode="typing">全文穴埋め</button>
+      <button type="button" class="tab-btn" data-mode="focus">指定語句穴埋め</button>
+      <button type="button" class="tab-btn" data-mode="review" id="reviewTabBtn">間違え直し (0)</button>
+    </div>
+
+    <div class="controls-row">
+      <span class="muted">出題範囲：</span>
+      <button type="button" class="unit-btn active" id="allUnitsBtn">全範囲</button>
+      <button type="button" class="unit-btn active" data-unit="unit16">Unit 16 分詞</button>
+      <button type="button" class="unit-btn active" data-unit="unit17">Unit 17 不定詞</button>
+      <button type="button" class="unit-btn active" data-unit="unit18">Unit 18 関係詞</button>
+      <button type="button" class="unit-btn active" data-unit="unit19">Unit 19 仮定法</button>
+    </div>
+
+    <div class="controls-row">
+      <span class="muted">出題順：</span>
+      <button type="button" class="unit-btn active" id="orderSeqBtn">順番に出題</button>
+      <button type="button" class="unit-btn" id="orderRandBtn">ランダム</button>
+      <button type="button" class="unit-btn active" id="autoSpeakBtn">答え合わせ時 音声ON</button>
+    </div>
+
+    <div class="stats-line">
+      <span id="progressText">0 / 0 問</span>
+      <span id="accuracyText">正答率 --%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+
+    <div id="questionArea"></div>
+  </section>
+  <aside class="card taisho-panel" aria-label="大正学園ミニゲーム">
+    <div class="taisho-title"><h2>大正学園ミニゲーム</h2><span style="font-size:11px;color:var(--muted)">正解で落下</span></div>
+    <p class="taisho-sub">英語の問題に正解すると、女学生がひとり落ちてきます。</p>
+    <div class="taisho-board" id="taishoBoard"><canvas id="taishoCanvas" width="310" height="500"></canvas></div>
+    <div class="taisho-controls"><span class="taisho-score">合体スコア <b id="taishoScore">0</b></span><button type="button" class="btn taisho-reset" id="taishoReset">箱を片付ける</button></div>
+  </aside>
+  <section class="card taisho-gallery" aria-label="女学生紹介">
+    <div class="eyebrow">STUDENT DIRECTORY</div><h2 style="margin:0 0 14px;color:var(--indigo)">女学生紹介</h2>
+    <div class="student-grid" id="studentGrid"></div>
+  </section>
+</main>
+
+<!-- Reference Modal -->
+<div class="modal-backdrop" id="refModal">
+  <div class="modal-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0;font-size:18px;">番台の虎の巻（文法解説・完成英文一覧）</h2>
+      <button type="button" class="btn" id="closeRefBtn">閉じる</button>
+    </div>
+    <hr class="sep"/>
+    <div id="refBody"></div>
+  </div>
+</div>
+
+<!-- Password & Editor Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <h2 style="margin:0;font-size:18px;">問題管理・編集</h2>
+      <button type="button" class="btn" id="closeEditBtn">閉じる</button>
+    </div>
+    <hr class="sep"/>
+    <div id="editBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const DEFAULT_UNITS = [{"id":"unit16","label":"Unit 16：分詞","shortLabel":"Unit 16","title":"分詞","pages":"pp.100-101"},{"id":"unit17","label":"Unit 17：不定詞","shortLabel":"Unit 17","title":"不定詞","pages":"pp.106-107"},{"id":"unit18","label":"Unit 18：関係詞","shortLabel":"Unit 18","title":"関係詞","pages":"pp.112-113"},{"id":"unit19","label":"Unit 19：仮定法","shortLabel":"Unit 19","title":"仮定法","pages":"pp.118-119"}];
+  const DEFAULT_GRAMMAR = [{"id":"g-u16-1","unitId":"unit16","section":"1. 準動詞","kind":"text","text":"準動詞とは、不定詞、動名詞、分詞の3つを分類するグループのこと。このグループの共通点は、【動詞を使いながら別の品詞になる】ということ。"},{"id":"g-u16-2","unitId":"unit16","section":"1. 準動詞","kind":"text","text":"※分詞には【現在分詞】と【過去分詞】の2種類があるのを覚えておくこと。【現在分詞】は【能動的】、【過去分詞】は【受動的】と理解するように。"},{"id":"g-u16-3","unitId":"unit16","section":"2. 分詞の品詞","kind":"text","text":"分詞（句）は【形容詞】に分類することができる。分詞が単独で「語」として使われている場合と、分詞＋他の語句で「句」として使われている場合を見抜けるようになること！"},{"id":"g-u16-4","unitId":"unit16","section":"3. 補語としての分詞","kind":"text","text":"補語（C）が含まれる文型は【第二文型】と【第五文型】のふたつ。その補語の位置に、分詞を置くことができる。"},{"id":"g-u16-5","unitId":"unit16","section":"3. 補語としての分詞（補足）","kind":"text","text":"※知覚動詞はS・V・Oの後に「原形不定詞」、「現在分詞」、「過去分詞」のどれかを伴い、「目的語が〜する（される）のを見る/聞く」という意味を成す動詞。五感にかかわる動詞がこの知覚動詞になる。"},{"id":"g-u17-1","unitId":"unit17","section":"1. 準動詞","kind":"text","text":"準動詞とは、不定詞、動名詞、分詞の3つを分類するグループのこと。このグループの共通点は、【動詞を使いながら別の品詞になる】ということ。"},{"id":"g-u17-2","unitId":"unit17","section":"2. 不定詞の名詞的用法","kind":"text","text":"「〜すること」という意味になり、【主語】、【目的語】、【補語】のどれかに必ずなる。"},{"id":"g-u17-3","unitId":"unit17","section":"2. 不定詞の名詞的用法（補足）","kind":"text","text":"※主語と目的語に不定詞を置く場合、「仮主語」と「仮目的語」を使うこともできる。"},{"id":"g-u17-4","unitId":"unit17","section":"3. 不定詞の形容詞的用法","kind":"text","text":"【名詞】の直後に置いて、「〜するための」と「〜すべき」という意味を出す。"},{"id":"g-u17-5","unitId":"unit17","section":"3. 不定詞の形容詞的用法（補足）","kind":"text","text":"※前置詞で終わる形容詞的用法の不定詞：直前にある名詞を目的語のように捉えている場合、前置詞で終わるので要注意。"},{"id":"g-u17-6","unitId":"unit17","section":"4. 不定詞の副詞的用法（概要）","kind":"text","text":"不定詞の副詞的用法は、副詞のように動詞、形容詞、または文全体を修飾する働きをする。意味の分類は多いので、どれもそれとなく把握しておくこと。"},{"id":"g-u17-7","unitId":"unit17","section":"4. 不定詞の副詞的用法","kind":"text","text":"【目的】〜するために（動詞に修飾）\n※副詞的用法（「〜するために」）ですよ！と強調するために、in order to や so as to を使うことがある。"},{"id":"g-u17-8","unitId":"unit17","section":"4. 不定詞の副詞的用法","kind":"text","text":"【判断の根拠】〜するなんてこれだな（形容詞に修飾）"},{"id":"g-u17-9","unitId":"unit17","section":"4. 不定詞の副詞的用法","kind":"text","text":"【感情の原因】〜してこの感情（形容詞に修飾）"},{"id":"g-u17-10","unitId":"unit17","section":"4. 不定詞の副詞的用法","kind":"text","text":"【結果】〜して、その結果がこれ（動詞に修飾）"},{"id":"g-u17-11","unitId":"unit17","section":"4. 不定詞の副詞的用法","kind":"text","text":"【条件】〜するならば、〜したら（文全体を修飾）"},{"id":"g-u18-1","unitId":"unit18","section":"1. 関係代名詞（概要）","kind":"text","text":"関係代名詞は、ふたつの文をひとつにする働きをする。このおかげで、ひとつの文でより多くの情報を伝えることができる。関係代名詞は「人」と「人以外」によって種類が分かれるので注意。"},{"id":"g-u18-2","unitId":"unit18","section":"1. 関係代名詞（人の代名詞）","kind":"table","text":"表の「関係詞」の欄を穴埋めしてください。","tableTitle":"【人の代名詞】","tableHeaders":["人","私","あなた","彼","彼女","私たち","かれら","関係詞"],"tableRows":[["主格","I","you","he","she","we","they","【who】"],["所有格","my","your","his","her","our","their","【whose】"],["目的格","me","you","him","her","us","them","【whom】"]]},{"id":"g-u18-3","unitId":"unit18","section":"1. 関係代名詞（人以外の代名詞）","kind":"table","text":"表の「関係詞」の欄を穴埋めしてください。","tableTitle":"【人以外の代名詞】","tableHeaders":["人以外","それ","それら","関係詞"],"tableRows":[["主格","it","they","【which】"],["所有格","its","their","【whose】"],["目的格","it","them","【which】"]]},{"id":"g-u18-4","unitId":"unit18","section":"1. 関係代名詞（3つのステップ）","kind":"text","text":"上の表を使って、以下の3つのステップを踏む。\n① ふたつの文の共通点を見つける。\n② ふたつのうち、代名詞のほうを関係詞に変える。\n③ 関係代名詞を先頭にしたカタマリ（節）を、もうひとつの共通点にくっつける。"},{"id":"g-u18-5","unitId":"unit18","section":"2. 関係代名詞、主格","kind":"text","text":"代名詞の主語に代わる関係代名詞は「主格」（who, which）。"},{"id":"g-u18-6","unitId":"unit18","section":"3. 関係代名詞、目的格","kind":"text","text":"代名詞の目的語に代わる関係代名詞は「目的格」（who(m), which）。\n※目的格は①そのまま使う、②that を使う、③省略するの3択"},{"id":"g-u19-1","unitId":"unit19","section":"1. 仮定法（概要）","kind":"text","text":"仮定法は、現実とは違うことについて述べる際に使う。主に「もし〜ならば、・・・だろう」という形をとる。①現在の事実に反する仮定、②過去の事実に反する仮定、③過去の事実と現在の事実両方に反する仮定、で使う時制や形が異なる。"},{"id":"g-u19-2","unitId":"unit19","section":"2. ①仮定法過去","kind":"text","text":"【現在】の事実に反する仮定を表す。形は過去形だが内容は現在。なので「もし今〜ならば、・・・だろう」という意味になる。"},{"id":"g-u19-3","unitId":"unit19","section":"3. ②仮定法過去完了","kind":"text","text":"【過去】の事実に反する仮定を表す。形は過去完了（もしくは could/would/might + have p.p.）だが内容は過去。なので「もしあの時〜だったら、・・・だっただろうに」という意味になる。"},{"id":"g-u19-4","unitId":"unit19","section":"4. ②＋①の組み合わせ","kind":"text","text":"②仮定法過去完了と①仮定法過去を組み合わせて、「もしあの時〜だったら、今・・・だろう」という仮定をつくることができる。"}];
+  const DEFAULT_WORDS = [{"id":"w-1-1A","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"1-A","japanese":"彼は眠っている赤ちゃんを腕に抱いていた。","english":"He held a sleeping baby in his arms."},{"id":"w-1-1B","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"1-B","japanese":"彼は笑っている赤ちゃんを膝の上に抱いていた。","english":"He held a laughing baby on his lap.","hint":"[laughing / on his lap]"},{"id":"w-1-1C","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"1-C","japanese":"彼は泣いている赤ちゃんをおんぶしていた。","english":"He had a crying baby on his back.","hint":"[had / crying / on his back]"},{"id":"w-1-2A","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"2-A","japanese":"彼らは傷を受けた少女を病院に運んだ。","english":"They carried the injured girl to the hospital."},{"id":"w-1-2B","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"2-B","japanese":"ユキは故障したPCをピーターのところに持って行った。","english":"Yuki carried the broken PC to Peter.","hint":"[the broken PC / to Peter]"},{"id":"w-1-2C","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"2-C","japanese":"ユキは迷子を交番に連れて行った。","english":"Yuki took the lost child to the police box.","hint":"[took / the lost child / to the police box]"},{"id":"w-1-3A","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"3-A","japanese":"ステージで歌っている女性はリナだよ。","english":"The woman singing on stage is Rina."},{"id":"w-1-3B","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"3-B","japanese":"グラウンドで走っている男性はケンジだよ。","english":"The man running on the field is Kenji.","hint":"[running / on the field]"},{"id":"w-1-3C","unitId":"unit16","section":"1. 分詞の形容詞的用法","code":"3-C","japanese":"ベッドで眠っている赤ちゃんは僕の息子だ。","english":"The baby sleeping in the bed is my son.","hint":"[sleeping / in the bed / my son]"},{"id":"w-2-1A","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"1-A","japanese":"彼は赤ちゃんを眠らせておいた。","english":"He left his baby sleeping."},{"id":"w-2-1B","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"1-B","japanese":"彼は犬が吠えるままにしておいた。","english":"He left his dog barking.","hint":"[his dog / barking]"},{"id":"w-2-1C","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"1-C","japanese":"彼は水を流したままにしておいた。","english":"He left the water running.","hint":"[the water / running]"},{"id":"w-2-2A","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"2-A","japanese":"少年は名前を呼ばれるのを聞いた。","english":"The boy heard his name called."},{"id":"w-2-2B","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"2-B","japanese":"彼は弟の名が呼ばれるのを聞いた。","english":"He heard his brother's name called.","hint":"[his brother's name]"},{"id":"w-2-2C","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"2-C","japanese":"彼は自分の名前がニュースに出てくるのを聞いた。","english":"He heard his name mentioned in the news.","hint":"[mentioned / in the news]"},{"id":"w-2-3A","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"3-A","japanese":"少年は走ってやってきた。","english":"The boy came running."},{"id":"w-2-3B","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"3-B","japanese":"ケンジが私のところに走ってやってきた。","english":"Kenji came running towards me.","hint":"[towards me]"},{"id":"w-2-3C","unitId":"unit16","section":"2. 知覚動詞・leave / come + 分詞","code":"3-C","japanese":"少女たちがおたがいおしゃべりしながらやってきた。","english":"The girls came chatting with each other.","hint":"[the girls / chatting / with each other]"},{"id":"w-3-1A","unitId":"unit17","section":"3. 不定詞・疑問文","code":"1-A","japanese":"新しい言語を学ぶには時間が必要です。","english":"To learn a new language requires time."},{"id":"w-3-1B","unitId":"unit17","section":"3. 不定詞・疑問文","code":"1-B","japanese":"新しいプロジェクトを始めるにはお金が必要です。","english":"To start up a new project requires money.","hint":"[start up a new project]"},{"id":"w-3-1C","unitId":"unit17","section":"3. 不定詞・疑問文","code":"1-C","japanese":"家を建てるには知識と技術が必要です。","english":"To build a house requires knowledge and skills.","hint":"[knowledge and skills]"},{"id":"w-3-2A","unitId":"unit17","section":"3. 不定詞・疑問文","code":"2-A","japanese":"私の目標はいつか医者になることです。","english":"My goal is to become a doctor someday."},{"id":"w-3-2B","unitId":"unit17","section":"3. 不定詞・疑問文","code":"2-B","japanese":"私の目標は留学することです。","english":"My goal is to study abroad.","hint":"[goal / study abroad]"},{"id":"w-3-2C","unitId":"unit17","section":"3. 不定詞・疑問文","code":"2-C","japanese":"私の仕事は車を設計することです。","english":"My job is to design cars.","hint":"[design cars]"},{"id":"w-3-3A","unitId":"unit17","section":"3. 不定詞・疑問文","code":"3-A","japanese":"暇なときには何をして過ごすのが好きですか。","english":"What do you like to do in your free time?"},{"id":"w-3-3B","unitId":"unit17","section":"3. 不定詞・疑問文","code":"3-B","japanese":"朝ご飯には何を食べたいですか。","english":"What do you like to eat for breakfast?","hint":"[like / eat / for breakfast]"},{"id":"w-3-3C","unitId":"unit17","section":"3. 不定詞・疑問文","code":"3-C","japanese":"パーティーでは誰に会いたいですか。","english":"Who do you hope to see at the party?","hint":"[hope / see / at the party]"},{"id":"w-4-1A","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"1-A","japanese":"彼には頼る人が必要だ。","english":"He needs someone to lean on."},{"id":"w-4-1B","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"1-B","japanese":"彼には話し相手が必要だ。","english":"He needs someone to talk with.","hint":"[someone / talk with]"},{"id":"w-4-1C","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"1-C","japanese":"彼には飲み物が必要だ。","english":"He needs something to drink.","hint":"[something / drink]"},{"id":"w-4-2A","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"2-A","japanese":"ジョーは始発に間に合うように家を出た。","english":"Joe left the house to catch the first train."},{"id":"w-4-2B","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"2-B","japanese":"ジョーは終電に間に合うようにオフィスを出た。","english":"Joe left his office to catch the last train.","hint":"[his office / the last train]"},{"id":"w-4-2C","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"2-C","japanese":"ジョーは飲み物を買うために席を離れた。","english":"Joe left his seat to buy a drink.","hint":"[his seat / a drink]"},{"id":"w-4-3A","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"3-A","japanese":"彼女に自転車を貸すなんて彼は愚かでした。","english":"He was foolish to lend his bike to her."},{"id":"w-4-3B","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"3-B","japanese":"ガールフレンドにお金を全部あげるなんて、彼はどうかしていた。","english":"He was crazy to give all his money to his girlfriend.","hint":"[crazy / all his money / his girl friend]"},{"id":"w-4-3C","unitId":"unit17","section":"4. 不定詞の形容詞的用法・副詞的用法","code":"3-C","japanese":"彼は大胆にも学長に話しかけた。","english":"He was bold to talk to our president.","hint":"[bold / talk to our president]"},{"id":"w-5-1A","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"1-A","japanese":"私はフランス語を話すガイドが必要です。","english":"I need a guide who speaks French.","hint":"(who)"},{"id":"w-5-1B","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"1-B","japanese":"彼女はフランス語を話すガイドを必要としています。","english":"She needs a guide who speaks French.","hint":"[she]"},{"id":"w-5-1C","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"1-C","japanese":"彼女は英語を話す医者を必要としています。","english":"She needs a doctor who speaks English.","hint":"[a doctor / English]"},{"id":"w-5-2A","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"2-A","japanese":"その家族は丘の上に立つ大きな家に住んでいます。","english":"The family lives in a large house which sits on a hill.","hint":"(which)"},{"id":"w-5-2B","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"2-B","japanese":"その家族は川辺に立つ小さな小屋に住んでいる。","english":"The family lives in a small cabin which sits by the river.","hint":"[a small cabin / by the river]"},{"id":"w-5-2C","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"2-C","japanese":"その家族は海辺に立つ大邸宅に住んでいる。","english":"The family lives in a mansion which sits by the sea.","hint":"[a mansion / by the sea]"},{"id":"w-5-3A","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"3-A","japanese":"青いドレスを着ている少女は私のめいです。","english":"The girl who is wearing a blue dress is my niece.","hint":"(who)"},{"id":"w-5-3B","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"3-B","japanese":"青い帽子をかぶっている少年は私の息子です。","english":"The boy who is wearing a blue hat is my son.","hint":"[the boy / wear / a blue hat / my son]"},{"id":"w-5-3C","unitId":"unit18","section":"5. 関係代名詞 who / which","code":"3-C","japanese":"緑のユニフォームを着ている生徒たちは私のチームメイトです。","english":"The students who are wearing green uniforms are my teammates.","hint":"[the students/ wear / green uniforms / my teammates]"},{"id":"w-6-1A","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"1-A","japanese":"あの方は私が昨日バス停で見かけた青年です。","english":"That is the young man who I saw at the bus station yesterday.","hint":"(who [whom])"},{"id":"w-6-1B","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"1-B","japanese":"あれは私が昨日テレビで観たジャーナリストです。","english":"That is the journalist who I saw on TV yesterday.","hint":"[the journalist / on TV]"},{"id":"w-6-1C","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"1-C","japanese":"あれは私が昨日ホワイトハウスで見た政治家です。","english":"That is the politician who I saw at the White House yesterday.","hint":"[the politician / at the White House]"},{"id":"w-6-2A","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"2-A","japanese":"これは私の母がとても好きな歌です。","english":"This is the song which my mother likes very much.","hint":"(which)"},{"id":"w-6-2B","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"2-B","japanese":"これは私の妹が大好きな小説です。","english":"This is the novel which my sister likes very much.","hint":"[the novel / my sister]"},{"id":"w-6-2C","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"2-C","japanese":"これが私の夫が毎日使っているコンピュータです。","english":"This is the computer which my husband uses every day.","hint":"[the computer / my husband / use / every day]"},{"id":"w-6-3A","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"3-A","japanese":"私がスーパーマーケットで出会った女性は隣に住んでいます。","english":"The woman who I met at the supermarket lives next door.","hint":"(who [whom])"},{"id":"w-6-3B","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"3-B","japanese":"私が駅で会った男性は私の隣に住んでいます。","english":"The man who I met at the station lives next door.","hint":"[the man / at the station]"},{"id":"w-6-3C","unitId":"unit18","section":"6. 目的格の関係代名詞 who [whom] / which","code":"3-C","japanese":"私がレストランで会った老婦人は私の隣に住んでいます。","english":"The old lady who I met at the restaurant lives next door.","hint":"[the old lady /at the restaurant]"},{"id":"w-7-1A","unitId":"unit19","section":"7. 仮定法過去","code":"1-A","japanese":"もしぼくが猫なら、一日中寝ていられるのに。","english":"If I were a cat, I could sleep all day long."},{"id":"w-7-1B","unitId":"unit19","section":"7. 仮定法過去","code":"1-B","japanese":"もしぼくが鳥なら、空を飛べるのに。","english":"If I were a bird, I could fly.","hint":"[a bird / could fly]"},{"id":"w-7-1C","unitId":"unit19","section":"7. 仮定法過去","code":"1-C","japanese":"もしぼくがきみなら、このPCを買うのに。","english":"If I were you, I would buy this PC.","hint":"[you / would buy / this PC]"},{"id":"w-7-2A","unitId":"unit19","section":"7. 仮定法過去","code":"2-A","japanese":"もし英語を話せたら、海外に行くのに。","english":"If I could speak English, I would go abroad."},{"id":"w-7-2B","unitId":"unit19","section":"7. 仮定法過去","code":"2-B","japanese":"もしフランス語を話せたら、彼女に話しかけるのに。","english":"If I could speak French, I would talk to her.","hint":"[French / talk / to her]"},{"id":"w-7-2C","unitId":"unit19","section":"7. 仮定法過去","code":"2-C","japanese":"もし中国語を話せたら、中国を旅してまわるのに。","english":"If I could speak Chinese, I would travel around China.","hint":"[Chinese / travel / around China]"},{"id":"w-7-3A","unitId":"unit19","section":"7. 仮定法過去","code":"3-A","japanese":"ユキならそんなこと言わないのに。","english":"Yuki wouldn't say that."},{"id":"w-7-3B","unitId":"unit19","section":"7. 仮定法過去","code":"3-B","japanese":"思慮深い人間ならそんなこと言わないのに。","english":"A thoughtful person wouldn't say that.","hint":"[a thoughtful person]"},{"id":"w-7-3C","unitId":"unit19","section":"7. 仮定法過去","code":"3-C","japanese":"ピーター先輩ならそんなこと言わないのに。","english":"Peter-senpai wouldn't say that.","hint":"[Peter-senpai]"},{"id":"w-8-1A","unitId":"unit19","section":"8. 仮定法過去完了","code":"1-A","japanese":"ぼくが君だったなら、あの車を買ったのに。","english":"If I had been you, I would have bought that car."},{"id":"w-8-1B","unitId":"unit19","section":"8. 仮定法過去完了","code":"1-B","japanese":"ぼくが君だったなら、もっと早く出たのに。","english":"If I had been you, I would have left earlier.","hint":"[left / earlier]"},{"id":"w-8-1C","unitId":"unit19","section":"8. 仮定法過去完了","code":"1-C","japanese":"ぼくが君だったなら、彼女のオファーを受けたのに。","english":"If I had been you, I would have taken her offer.","hint":"[taken / her offer]"},{"id":"w-8-2A","unitId":"unit19","section":"8. 仮定法過去完了","code":"2-A","japanese":"きみが助けてくれなかったら、今頃ぼくはここにはいないよ。","english":"If you had not helped me, I would not be here now."},{"id":"w-8-2B","unitId":"unit19","section":"8. 仮定法過去完了","code":"2-B","japanese":"ユキがノートを見せてくれなかったら、今頃ぼくはここにはいないよ。","english":"If Yuki had not shown me her notebook, I would not be here now.","hint":"[shown / me / her notebook]"},{"id":"w-8-2C","unitId":"unit19","section":"8. 仮定法過去完了","code":"2-C","japanese":"ホランが声をかけてくれなかったら、今頃ぼくはここにはいないよ。","english":"If Khulan had not talked to me, I would not be here now.","hint":"[talked / to me]"},{"id":"w-8-3A","unitId":"unit19","section":"8. 仮定法過去完了","code":"3-A","japanese":"ホランならそれができたのに。","english":"Khulan could have done it."},{"id":"w-8-3B","unitId":"unit19","section":"8. 仮定法過去完了","code":"3-B","japanese":"きみならテストに合格できていただろうね。","english":"You could have passed the test.","hint":"[passed / the test]"},{"id":"w-8-3C","unitId":"unit19","section":"8. 仮定法過去完了","code":"3-C","japanese":"アンディだったら彼女に話しかけていたよ。","english":"Andy would have talked to her.","hint":"[would have talked]"}];
+
+  const LS_GRAMMAR = 'sento_study_grammar_v1';
+  const LS_WORDS = 'sento_study_words_v1';
+  const LS_MISTAKES = 'sento_study_mistakes_v1';
+  const LS_AUTOSPEAK = 'sento_study_autospeak_v1';
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+    } catch { return JSON.parse(JSON.stringify(fallback)); }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  let grammarItems = loadJson(LS_GRAMMAR, DEFAULT_GRAMMAR);
+  let wordItems = loadJson(LS_WORDS, DEFAULT_WORDS);
+  let mistakes = loadJson(LS_MISTAKES, []);
+  let autoSpeak = loadJson(LS_AUTOSPEAK, true);
+
+  let mode = 'grammar';
+  let selectedUnits = new Set(['unit16', 'unit17', 'unit18', 'unit19']);
+  let orderMode = 'sequential';
+  let queue = [];
+  let qIndex = 0;
+  let answeredCount = 0;
+  let correctCount = 0;
+  let judged = false;
+  let lastResult = null;
+  let showHint = false;
+  let reorderBank = [];
+  let reorderChosen = [];
+  let reorderPunct = '';
+  let editorUnlocked = false;
+  let editorTab = 'grammar';
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function parseBlanks(text, startIdx) {
+    const segs = [];
+    const re = /【([^【】]+)】/g;
+    let last = 0, idx = startIdx || 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) segs.push({ type: 'text', value: text.slice(last, m.index) });
+      segs.push({ type: 'blank', answer: m[1].trim(), idx: idx++ });
+      last = re.lastIndex;
+    }
+    if (last < text.length) segs.push({ type: 'text', value: text.slice(last) });
+    return { segs, nextIdx: idx };
+  }
+
+  function getGrammarBlanks(item) {
+    const out = [];
+    if (item.kind === 'table' && item.tableRows) {
+      item.tableRows.forEach(r => r.forEach(c => {
+        parseBlanks(c, out.length).segs.forEach(s => { if (s.type === 'blank') out.push(s.answer); });
+      }));
+    } else {
+      parseBlanks(item.text, 0).segs.forEach(s => { if (s.type === 'blank') out.push(s.answer); });
+    }
+    return out;
+  }
+
+  function normJp(v) {
+    return String(v || '')
+      .replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+      .replace(/\u3000/g, ' ')
+      .replace(/\s+/g, '')
+      .trim()
+      .toLowerCase();
+  }
+
+  function normEn(v) {
+    return String(v || '')
+      .replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/\u3000/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[.?!]+$/, '')
+      .toLowerCase();
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (a.length > 1 && a.every((x, i) => x === arr[i])) {
+      [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]];
+    }
+    return a;
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  function rebuildQueue() {
+    queue = [];
+    if (mode === 'grammar') {
+      grammarItems.forEach(g => {
+        if (selectedUnits.has(g.unitId) && getGrammarBlanks(g).length > 0) {
+          queue.push({ kind: 'grammar', item: g });
+        }
+      });
+    } else if (mode === 'reorder' || mode === 'typing' || mode === 'focus') {
+      wordItems.forEach(w => {
+        if (selectedUnits.has(w.unitId) && (mode !== 'focus' || focusMatches(w).length === getFocusTargets(w).length && getFocusTargets(w).length)) queue.push({ kind: 'word', item: w, targetMode: mode });
+      });
+    } else {
+      const gMap = new Map(grammarItems.map(g => [g.id, g]));
+      const wMap = new Map(wordItems.map(w => [w.id, w]));
+      mistakes.forEach(m => {
+        if (m.kind === 'grammar') {
+          const g = gMap.get(m.itemId);
+          if (g && selectedUnits.has(g.unitId) && getGrammarBlanks(g).length > 0) queue.push({ kind: 'grammar', item: g });
+        } else {
+          const w = wMap.get(m.itemId);
+          if (w && selectedUnits.has(w.unitId)) queue.push({ kind: 'word', item: w, targetMode: m.preferredMode || 'typing' });
+        }
+      });
+    }
+    if (orderMode === 'random' && queue.length > 1) queue = shuffle(queue);
+    qIndex = 0;
+    answeredCount = 0;
+    correctCount = 0;
+    prepareCurrent();
+  }
+
+  function getFocusTargets(word) {
+    const groups = Array.from((word.hint || '').matchAll(/\[([^\]]+)\]/g));
+    return groups.flatMap(m => m[1].split('/').map(s => s.trim()).filter(Boolean));
+  }
+
+  function focusVariants(target) {
+    const variants=[target];
+    if(/^whom$/i.test(target)) variants.push('who');
+    if(/^[a-z]+$/i.test(target)) variants.push(target+'s',target+'es',target.endsWith('e')?target.slice(0,-1)+'es':null,target+'ing',target.endsWith('e')?target.slice(0,-1)+'ing':null,target.endsWith('y')?target.slice(0,-1)+'ied':null,target+'ed',target.endsWith('e')?target.slice(0,-1)+'d':null);
+    return [...new Set(variants.filter(Boolean))].sort((a,b)=>b.length-a.length);
+  }
+
+  function focusMatches(word) {
+    return getFocusSegments(word.english,getFocusTargets(word)).filter(part=>part.target!==undefined);
+  }
+
+  function getFocusSegments(sentence, targets) {
+    const segments = [];
+    let cursor = 0, blankIndex = 0;
+    targets.forEach(target => {
+      const patterns=focusVariants(target).map(variant=>variant.trim().split(/\s+/).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'));
+      if (!patterns.length) return;
+      const re = new RegExp('(?<![A-Za-z])(?:' + patterns.join('|') + ')(?![A-Za-z])', 'i');
+      const match = re.exec(sentence.slice(cursor));
+      if (!match) return;
+      const start = cursor + match.index, end = start + match[0].length;
+      if (start > cursor) segments.push({ text: sentence.slice(cursor, start) });
+      segments.push({ target: match[0], accepted:[target,match[0]], idx: blankIndex++ });
+      cursor = end;
+    });
+    if (cursor < sentence.length) segments.push({ text: sentence.slice(cursor) });
+    return segments;
+  }
+
+  function prepareCurrent() {
+    judged = false;
+    lastResult = null;
+    showHint = false;
+    reorderBank = [];
+    reorderChosen = [];
+    reorderPunct = '';
+    const q = queue[qIndex];
+    if (q && q.kind === 'word' && q.targetMode === 'reorder') {
+      const trimmed = q.item.english.trim();
+      const m = trimmed.match(/([.?!])$/);
+      reorderPunct = m ? m[1] : '';
+      const body = reorderPunct ? trimmed.slice(0, -1).trim() : trimmed;
+      const tokens = body ? body.split(/\s+/) : [];
+      const tagged = tokens.map((word, id) => ({ id, word }));
+      reorderBank = shuffle(tagged);
+    }
+    render();
+  }
+
+  function recordMistake(q, isOk) {
+    const key = (q.kind === 'grammar' ? 'grammar:' : 'word:') + q.item.id;
+    if (isOk) {
+      mistakes = mistakes.filter(m => m.key !== key);
+    } else if (!mistakes.some(m => m.key === key)) {
+      mistakes.push({
+        key,
+        kind: q.kind,
+        itemId: q.item.id,
+        preferredMode: q.kind === 'word' ? q.targetMode : undefined
+      });
+    }
+    saveJson(LS_MISTAKES, mistakes);
+  }
+
+  function updateStatsUI() {
+    const reviewBtn = document.getElementById('reviewTabBtn');
+    reviewBtn.textContent = '間違え直し (' + mistakes.length + ')';
+    const total = queue.length;
+    const shownIdx = total === 0 ? 0 : Math.min(qIndex + 1, total);
+    document.getElementById('progressText').textContent = shownIdx + ' / ' + total + ' 問';
+    const acc = answeredCount === 0 ? '--' : Math.round((correctCount / answeredCount) * 100);
+    document.getElementById('accuracyText').textContent = '正答率 ' + acc + '%';
+    const pct = total === 0 ? 0 : Math.round((Math.min(qIndex + (judged ? 1 : 0), total) / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+
+  function render() {
+    updateStatsUI();
+    const area = document.getElementById('questionArea');
+    if (queue.length === 0) {
+      area.innerHTML = mode === 'review'
+        ? '<p style="margin:24px 0;text-align:center;font-weight:600;">間違えた問題はありません。全問制覇です。</p>'
+        : '<p style="margin:24px 0;text-align:center;">選択中の範囲に問題がありません。出題範囲を選択してください。</p>';
+      return;
+    }
+    if (qIndex >= queue.length) {
+      const acc = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+      area.innerHTML =
+        '<div style="text-align:center;padding:24px 0;">' +
+        '<h3 style="margin:0 0 8px;">本日の入浴（学習）完了</h3>' +
+        '<p class="muted" style="font-size:16px;">結果：' + correctCount + ' / ' + answeredCount + ' 問正解（正答率 ' + acc + '%）</p>' +
+        '<button type="button" class="btn btn-primary" id="restartBtn">もう一度最初から</button>' +
+        '</div>';
+      document.getElementById('restartBtn').onclick = rebuildQueue;
+      return;
+    }
+
+    const q = queue[qIndex];
+    const unitMeta = DEFAULT_UNITS.find(u => u.id === q.item.unitId);
+    const metaHeader = '<div class="muted" style="margin-bottom:8px;">' +
+      escHtml(unitMeta ? unitMeta.label : q.item.unitId) + ' · ' + escHtml(q.item.section) +
+      (q.kind === 'word' ? ' · ' + escHtml(q.item.code) : '') +
+      '</div>';
+
+    if (q.kind === 'grammar') {
+      const item = q.item;
+      let contentHtml = '';
+      if (item.kind === 'table' && item.tableHeaders && item.tableRows) {
+        let bIdx = 0;
+        contentHtml += '<div style="font-weight:700;margin-bottom:6px;">' + escHtml(item.tableTitle || '') + '</div>';
+        contentHtml += '<div class="table-wrap"><table class="sento-table"><thead><tr>' +
+          item.tableHeaders.map(h => '<th>' + escHtml(h) + '</th>').join('') +
+          '</tr></thead><tbody>';
+        item.tableRows.forEach(row => {
+          contentHtml += '<tr>';
+          row.forEach(cell => {
+            const parsed = parseBlanks(cell, bIdx);
+            bIdx = parsed.nextIdx;
+            contentHtml += '<td>';
+            parsed.segs.forEach(seg => {
+              if (seg.type === 'text') contentHtml += escHtml(seg.value);
+              else {
+                const val = (lastResult && lastResult.userAnswers[seg.idx]) || '';
+                const cls = judged ? (lastResult.perBlank[seg.idx] ? 'blank-input ok' : 'blank-input ng') : 'blank-input';
+                contentHtml += '<input type="text" class="' + cls + '" data-blank-idx="' + seg.idx + '" value="' + escHtml(val) + '" ' + (judged ? 'disabled' : '') + ' placeholder="(' + (seg.idx + 1) + ')" />';
+              }
+            });
+            contentHtml += '</td>';
+          });
+          contentHtml += '</tr>';
+        });
+        contentHtml += '</tbody></table></div>';
+      } else {
+        const parsed = parseBlanks(item.text, 0);
+        contentHtml += '<div style="font-size:17px;line-height:2.1;white-space:pre-line;">';
+        parsed.segs.forEach(seg => {
+          if (seg.type === 'text') contentHtml += escHtml(seg.value);
+          else {
+            const val = (lastResult && lastResult.userAnswers[seg.idx]) || '';
+            const cls = judged ? (lastResult.perBlank[seg.idx] ? 'blank-input ok' : 'blank-input ng') : 'blank-input';
+            contentHtml += '<input type="text" class="' + cls + '" data-blank-idx="' + seg.idx + '" value="' + escHtml(val) + '" ' + (judged ? 'disabled' : '') + ' placeholder="空欄' + (seg.idx + 1) + '" />';
+          }
+        });
+        contentHtml += '</div>';
+      }
+
+      let actionsHtml = '';
+      if (!judged) {
+        actionsHtml = '<div class="actions-row">' +
+          '<button type="button" class="btn btn-primary" id="judgeBtn">判定する (Enter)</button>' +
+          '<button type="button" class="btn" id="selfRevealBtn">答えを見る（自己採点）</button>' +
+          '</div>';
+      } else if (lastResult.selfMode) {
+        actionsHtml = '<div class="feedback">' +
+          '<div style="font-weight:700;margin-bottom:6px;">正解：' + escHtml(lastResult.expected.join(' ／ ')) + '</div>' +
+          '<div class="actions-row">' +
+          '<button type="button" class="btn btn-moss" id="selfOkBtn">正解にする (Enter)</button>' +
+          '<button type="button" class="btn btn-vermilion" id="selfNgBtn">間違えに追加</button>' +
+          '</div></div>';
+      } else {
+        actionsHtml = '<div class="feedback ' + (lastResult.isCorrect ? 'ok' : 'ng') + '">' +
+          '<div style="font-weight:700;">' + (lastResult.isCorrect ? '正解！' : '不正解') + '</div>' +
+          '<div style="margin-top:4px;">正解：' + escHtml(lastResult.expected.join(' ／ ')) + '</div>' +
+          '<div class="actions-row"><button type="button" class="btn btn-primary" id="nextBtn">次の問題へ (Enter)</button></div>' +
+          '</div>';
+      }
+
+      area.innerHTML = metaHeader + contentHtml + actionsHtml;
+      if (!judged) {
+        const firstInput = area.querySelector('.blank-input');
+        if (firstInput) firstInput.focus();
+        document.getElementById('judgeBtn').onclick = submitGrammar;
+        document.getElementById('selfRevealBtn').onclick = revealGrammarSelf;
+      } else if (lastResult.selfMode) {
+        document.getElementById('selfOkBtn').onclick = () => finishSelfGrade(true);
+        document.getElementById('selfNgBtn').onclick = () => finishSelfGrade(false);
+      } else {
+        document.getElementById('nextBtn').onclick = goNext;
+      }
+    } else if (q.targetMode === 'reorder') {
+      const w = q.item;
+      let html = metaHeader +
+        '<div style="font-size:19px;font-weight:700;margin-bottom:10px;">' + escHtml(w.japanese) + '</div>';
+      if (w.hint) {
+        html += '<div style="margin-bottom:10px;">' +
+          '<button type="button" class="btn" style="min-height:36px;padding:4px 10px;font-size:13px;" id="toggleHintBtn">' + (showHint ? 'ヒントを隠す' : '教科書ヒントを見る') + '</button>' +
+          (showHint ? '<span class="muted" style="margin-left:8px;">' + escHtml(w.hint) + '</span>' : '') +
+          '</div>';
+      }
+      html += '<div class="word-tray" id="wordTray">';
+      if (reorderChosen.length === 0) {
+        html += '<span class="muted">下の単語をタップして英文を組み立ててください</span>';
+      } else {
+        reorderChosen.forEach((tok, idx) => {
+          html += '<button type="button" class="word-chip placed" data-chosen-idx="' + idx + '" ' + (judged ? 'disabled' : '') + '>' + escHtml(tok.word) + '</button>';
+        });
+        html += '<span style="font-weight:700;font-size:18px;">' + escHtml(reorderPunct) + '</span>';
+      }
+      html += '</div><div class="word-bank">';
+      const chosenIds = new Set(reorderChosen.map(c => c.id));
+      reorderBank.forEach(tok => {
+        const used = chosenIds.has(tok.id);
+        html += '<button type="button" class="word-chip" data-bank-id="' + tok.id + '" ' + (used || judged ? 'disabled' : '') + '>' + escHtml(tok.word) + '</button>';
+      });
+      html += '</div>';
+
+      if (!judged) {
+        html += '<div class="actions-row">' +
+          '<button type="button" class="btn btn-primary" id="judgeBtn">判定する (Enter)</button>' +
+          '<button type="button" class="btn" id="undoBtn">1つ戻す</button>' +
+          '<button type="button" class="btn" id="clearReorderBtn">やり直す</button>' +
+          '</div>';
+      } else {
+        html += '<div class="feedback ' + (lastResult.isCorrect ? 'ok' : 'ng') + '">' +
+          '<div style="font-weight:700;">' + (lastResult.isCorrect ? '正解！' : '不正解') + '</div>' +
+          '<div style="margin-top:4px;font-weight:600;">正解：' + escHtml(w.english) + '</div>' +
+          '<div class="actions-row">' +
+          '<button type="button" class="btn" id="speakBtn">音声を読み上げる</button>' +
+          '<button type="button" class="btn btn-primary" id="nextBtn">次の問題へ (Enter)</button>' +
+          '</div></div>';
+      }
+
+      area.innerHTML = html;
+      const hintBtn = document.getElementById('toggleHintBtn');
+      if (hintBtn) hintBtn.onclick = () => { showHint = !showHint; render(); };
+      if (!judged) {
+        area.querySelectorAll('[data-bank-id]').forEach(btn => {
+          btn.onclick = () => {
+            const id = Number(btn.getAttribute('data-bank-id'));
+            const tok = reorderBank.find(t => t.id === id);
+            if (tok) { reorderChosen.push(tok); render(); }
+          };
+        });
+        area.querySelectorAll('[data-chosen-idx]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.getAttribute('data-chosen-idx'));
+            reorderChosen.splice(idx, 1);
+            render();
+          };
+        });
+        document.getElementById('judgeBtn').onclick = submitReorder;
+        document.getElementById('undoBtn').onclick = () => { reorderChosen.pop(); render(); };
+        document.getElementById('clearReorderBtn').onclick = () => { reorderChosen = []; render(); };
+      } else {
+        document.getElementById('speakBtn').onclick = () => speak(w.english);
+        document.getElementById('nextBtn').onclick = goNext;
+      }
+    } else if (q.targetMode === 'focus') {
+      const w=q.item, targets=getFocusTargets(w), parts=getFocusSegments(w.english,targets);
+      const typed=lastResult?.userAnswers || [];
+      let html=metaHeader+'<div style="font-size:19px;font-weight:700;margin-bottom:14px;">日本語：'+escHtml(w.japanese)+'</div><div class="muted" style="margin-bottom:4px;">英文（指定語句だけ入力）</div><div style="font-size:18px;line-height:2.2;margin-bottom:14px;">';
+      parts.forEach(part=>{if(part.text!==undefined) html+=escHtml(part.text); else {const cls=judged?(lastResult.perBlank[part.idx]?'blank-input ok':'blank-input ng'):'blank-input';const val=typed[part.idx]||'';html+='<input type="text" class="blank-input focus-answer '+cls+'" data-focus-idx="'+part.idx+'" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="空欄 '+(part.idx+1)+'" value="'+escHtml(val)+'" '+(judged?'disabled':'')+' />';if(judged&&!lastResult.perBlank[part.idx])html+='<div class="focus-diff">'+renderTypingDiff(val,part.target)+'</div>';}});
+      html+='</div>';
+      if(!judged) html+='<div class="actions-row"><button type="button" class="btn btn-primary" id="judgeBtn">判定する (Enter)</button></div>';
+      else html+='<div class="feedback '+(lastResult.isCorrect?'ok':'ng')+'"><div style="font-weight:700">'+(lastResult.isCorrect?'正解！':'不正解')+'</div><div style="margin-top:4px">正解：'+escHtml(lastResult.expected.join(' ／ '))+'</div><div class="actions-row"><button type="button" class="btn btn-primary" id="nextBtn">次の問題へ (Enter)</button></div></div>';
+      area.innerHTML=html;
+      if(!judged){const first=area.querySelector('.focus-answer');if(first)first.focus();document.getElementById('judgeBtn').onclick=submitFocus;}
+      else document.getElementById('nextBtn').onclick=goNext;
+    } else {
+      const w = q.item;
+      let html = metaHeader +
+        '<div style="font-size:19px;font-weight:700;margin-bottom:10px;">' + escHtml(w.japanese) + '</div>';
+      if (w.hint) {
+        html += '<div style="margin-bottom:10px;">' +
+          '<button type="button" class="btn" style="min-height:36px;padding:4px 10px;font-size:13px;" id="toggleHintBtn">' + (showHint ? 'ヒントを隠す' : '教科書ヒントを見る') + '</button>' +
+          (showHint ? '<span class="muted" style="margin-left:8px;">' + escHtml(w.hint) + '</span>' : '') +
+          '</div>';
+      }
+      const typedVal = (lastResult && lastResult.userInput) || '';
+      html += '<input type="text" class="full-input" id="typingInput" placeholder="英文を入力してください" autocomplete="off" autocapitalize="none" spellcheck="false" value="' + escHtml(typedVal) + '" ' + (judged ? 'disabled' : '') + ' />';
+      if (!judged) {
+        html += '<div class="actions-row"><button type="button" class="btn btn-primary" id="judgeBtn">判定する (Enter)</button></div>';
+      } else {
+        html += '<div class="feedback ' + (lastResult.isCorrect ? 'ok' : 'ng') + '">' +
+          '<div style="font-weight:700;">' + (lastResult.isCorrect ? '正解！' : '不正解') + '</div>' +
+          (!lastResult.isCorrect ? '<div class="typing-diff"><div class="typing-diff-title">あなたの入力：緑は正しい語、赤は誤り・抜け</div><div class="typing-diff-line">' + renderTypingDiff(lastResult.userInput, w.english) + '</div></div>' : '') +
+          '<div style="margin-top:4px;font-weight:600;">正解：' + escHtml(w.english) + '</div>' +
+          '<div class="actions-row">' +
+          '<button type="button" class="btn" id="speakBtn">音声を読み上げる</button>' +
+          '<button type="button" class="btn btn-primary" id="nextBtn">次の問題へ (Enter)</button>' +
+          '</div></div>';
+      }
+      area.innerHTML = html;
+      const hintBtn = document.getElementById('toggleHintBtn');
+      if (hintBtn) hintBtn.onclick = () => { showHint = !showHint; render(); };
+      if (!judged) {
+        const inp = document.getElementById('typingInput');
+        if (inp) inp.focus();
+        document.getElementById('judgeBtn').onclick = submitTyping;
+      } else {
+        document.getElementById('speakBtn').onclick = () => speak(w.english);
+        document.getElementById('nextBtn').onclick = goNext;
+      }
+    }
+  }
+
+  function collectBlankInputs() {
+    const inputs = Array.from(document.querySelectorAll('#questionArea .blank-input'));
+    inputs.sort((a, b) => Number(a.dataset.blankIdx) - Number(b.dataset.blankIdx));
+    return inputs.map(el => el.value);
+  }
+
+  function submitGrammar() {
+    const q = queue[qIndex];
+    const expected = getGrammarBlanks(q.item);
+    const userAnswers = collectBlankInputs();
+    const perBlank = expected.map((exp, i) => normJp(userAnswers[i]) === normJp(exp));
+    const isCorrect = expected.length > 0 && perBlank.every(Boolean);
+    judged = true;
+    answeredCount++;
+    if (isCorrect) { correctCount++; window.TaishoGame?.onQuizCorrect(); } else { window.TaishoGame?.onQuizWrong(); }
+    recordMistake(q, isCorrect);
+    lastResult = { isCorrect, perBlank, expected, userAnswers, selfMode: false };
+    render();
+  }
+
+  function revealGrammarSelf() {
+    const q = queue[qIndex];
+    const expected = getGrammarBlanks(q.item);
+    const userAnswers = collectBlankInputs();
+    judged = true;
+    lastResult = { isCorrect: false, perBlank: expected.map(() => false), expected, userAnswers, selfMode: true };
+    render();
+  }
+
+  function finishSelfGrade(isOk) {
+    const q = queue[qIndex];
+    answeredCount++;
+    if (isOk) { correctCount++; window.TaishoGame?.onQuizCorrect(); } else { window.TaishoGame?.onQuizWrong(); }
+    recordMistake(q, isOk);
+    goNext();
+  }
+
+  function submitReorder() {
+    const q = queue[qIndex];
+    const w = q.item;
+    const trimmed = w.english.trim();
+    const m = trimmed.match(/([.?!])$/);
+    const body = m ? trimmed.slice(0, -1).trim() : trimmed;
+    const expectedTokens = body ? body.split(/\s+/) : [];
+    const chosenWords = reorderChosen.map(c => c.word);
+    const isCorrect = chosenWords.length === expectedTokens.length && chosenWords.every((t, i) => t === expectedTokens[i]);
+    judged = true;
+    answeredCount++;
+    if (isCorrect) { correctCount++; window.TaishoGame?.onQuizCorrect(); } else { window.TaishoGame?.onQuizWrong(); }
+    recordMistake(q, isCorrect);
+    lastResult = { isCorrect };
+    if (autoSpeak) speak(w.english);
+    render();
+  }
+
+  function submitTyping() {
+    const q = queue[qIndex];
+    const w = q.item;
+    const inp = document.getElementById('typingInput');
+    const userInput = inp ? inp.value : '';
+    const isCorrect = !!userInput.trim() && normEn(userInput) === normEn(w.english);
+    judged = true;
+    answeredCount++;
+    if (isCorrect) { correctCount++; window.TaishoGame?.onQuizCorrect(); } else { window.TaishoGame?.onQuizWrong(); }
+    recordMistake(q, isCorrect);
+    lastResult = { isCorrect, userInput };
+    if (autoSpeak) speak(w.english);
+    render();
+  }
+
+  function renderTypingDiff(userInput, expected) {
+    const actual=String(userInput||'').trim().split(/\s+/).filter(Boolean), answer=String(expected||'').trim().split(/\s+/).filter(Boolean);
+    const key=t=>normEn(t).replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi,'');
+    const dp=Array.from({length:answer.length+1},()=>Array(actual.length+1).fill(0));
+    for(let i=answer.length-1;i>=0;i--)for(let j=actual.length-1;j>=0;j--)dp[i][j]=key(answer[i])===key(actual[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    const out=[];let i=0,j=0;
+    const add=(text,cls)=>out.push('<span class="diff-token '+cls+'">'+escHtml(text)+'</span>');
+    while(i<answer.length||j<actual.length){
+      if(i<answer.length&&j<actual.length&&key(answer[i])===key(actual[j])){add(actual[j],'diff-correct');i++;j++;}
+      else if(i<answer.length&&(j>=actual.length||dp[i+1][j]>=dp[i][j+1])){add('抜け：'+answer[i],'diff-missing');i++;}
+      else {add(actual[j],'diff-wrong');j++;}
+    }
+    return out.length?out.join(' '):'<span class="diff-token diff-wrong">（未入力）</span>';
+  }
+
+  function submitFocus() {
+    const q=queue[qIndex], blanks=focusMatches(q.item), expected=blanks.map(b=>b.target), inputs=Array.from(document.querySelectorAll('#questionArea .focus-answer')).sort((a,b)=>Number(a.dataset.focusIdx)-Number(b.dataset.focusIdx)), userAnswers=inputs.map(el=>el.value.trim());
+    const perBlank=blanks.map((blank,i)=>blank.accepted.some(answer=>normEn(userAnswers[i]||'')===normEn(answer)));
+    const isCorrect=expected.length>0&&perBlank.length===expected.length&&perBlank.every(Boolean);
+    judged=true;answeredCount++;if(isCorrect){correctCount++;window.TaishoGame?.onQuizCorrect()}else{window.TaishoGame?.onQuizWrong()}
+    recordMistake(q,isCorrect);lastResult={isCorrect,perBlank,expected,userAnswers};render();
+  }
+
+  function goNext() {
+    qIndex++;
+    prepareCurrent();
+  }
+
+  // Enter key navigation
+  window.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    if (document.getElementById('refModal').classList.contains('open') ||
+        document.getElementById('editModal').classList.contains('open')) return;
+    if (queue.length === 0 || qIndex >= queue.length) return;
+    const active = document.activeElement;
+    if (active && active.tagName === 'TEXTAREA') return;
+
+    e.preventDefault();
+    if (!judged) {
+      const q = queue[qIndex];
+      if (q.kind === 'grammar') {
+        const blanks = Array.from(document.querySelectorAll('#questionArea .blank-input'));
+        if (active && active.classList.contains('blank-input')) {
+          const curIdx = blanks.indexOf(active);
+          if (curIdx >= 0 && curIdx < blanks.length - 1 && !blanks[curIdx + 1].value.trim()) {
+            blanks[curIdx + 1].focus();
+            return;
+          }
+        }
+        submitGrammar();
+      } else if (q.targetMode === 'reorder') {
+        submitReorder();
+      } else if (q.targetMode === 'focus') {
+        submitFocus();
+      } else {
+        submitTyping();
+      }
+    } else if (lastResult && lastResult.selfMode) {
+      finishSelfGrade(true);
+    } else {
+      goNext();
+    }
+  });
+
+  // Tab & control wiring
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      rebuildQueue();
+    };
+  });
+
+  function syncUnitButtons() {
+    const allSelected = selectedUnits.size === DEFAULT_UNITS.length;
+    document.getElementById('allUnitsBtn').classList.toggle('active', allSelected);
+    document.querySelectorAll('[data-unit]').forEach(btn => {
+      btn.classList.toggle('active', selectedUnits.has(btn.dataset.unit));
+    });
+  }
+
+  document.getElementById('allUnitsBtn').onclick = () => {
+    selectedUnits = new Set(DEFAULT_UNITS.map(u => u.id));
+    syncUnitButtons();
+    rebuildQueue();
+  };
+
+  document.querySelectorAll('[data-unit]').forEach(btn => {
+    btn.onclick = () => {
+      const uid = btn.dataset.unit;
+      if (selectedUnits.has(uid) && selectedUnits.size > 1) selectedUnits.delete(uid);
+      else selectedUnits.add(uid);
+      syncUnitButtons();
+      rebuildQueue();
+    };
+  });
+
+  document.getElementById('orderSeqBtn').onclick = () => {
+    orderMode = 'sequential';
+    document.getElementById('orderSeqBtn').classList.add('active');
+    document.getElementById('orderRandBtn').classList.remove('active');
+    rebuildQueue();
+  };
+  document.getElementById('orderRandBtn').onclick = () => {
+    orderMode = 'random';
+    document.getElementById('orderRandBtn').classList.add('active');
+    document.getElementById('orderSeqBtn').classList.remove('active');
+    rebuildQueue();
+  };
+  document.getElementById('autoSpeakBtn').onclick = () => {
+    autoSpeak = !autoSpeak;
+    saveJson(LS_AUTOSPEAK, autoSpeak);
+    const btn = document.getElementById('autoSpeakBtn');
+    btn.classList.toggle('active', autoSpeak);
+    btn.textContent = '答え合わせ時 音声' + (autoSpeak ? 'ON' : 'OFF');
+  };
+  document.getElementById('autoSpeakBtn').classList.toggle('active', autoSpeak);
+  document.getElementById('autoSpeakBtn').textContent = '答え合わせ時 音声' + (autoSpeak ? 'ON' : 'OFF');
+
+  // Reference modal
+  document.getElementById('openRefBtn').onclick = () => {
+    let html = '';
+    DEFAULT_UNITS.forEach(u => {
+      html += '<h3 style="margin:14px 0 6px;color:var(--indigo);">' + escHtml(u.label) + '</h3>';
+      grammarItems.filter(g => g.unitId === u.id).forEach(g => {
+        html += '<div style="margin-bottom:8px;padding:10px;background:var(--bg);border-radius:8px;">' +
+          '<div class="muted">' + escHtml(g.section) + '</div>';
+        if (g.kind === 'table' && g.tableHeaders && g.tableRows) {
+          html += '<div style="font-weight:700;">' + escHtml(g.tableTitle || '') + '</div>' +
+            '<div class="table-wrap"><table class="sento-table"><thead><tr>' +
+            g.tableHeaders.map(h => '<th>' + escHtml(h) + '</th>').join('') +
+            '</tr></thead><tbody>' +
+            g.tableRows.map(r => '<tr>' + r.map(c => '<td>' + escHtml(c) + '</td>').join('') + '</tr>').join('') +
+            '</tbody></table></div>';
+        } else {
+          html += '<div style="white-space:pre-line;">' + escHtml(g.text) + '</div>';
+        }
+        html += '</div>';
+      });
+      wordItems.filter(w => w.unitId === u.id).forEach(w => {
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);">' +
+          '<div><div style="font-size:13px;color:var(--muted);">' + escHtml(w.code) + ' · ' + escHtml(w.japanese) + '</div>' +
+          '<div style="font-weight:600;">' + escHtml(w.english) + '</div></div>' +
+          '<button type="button" class="btn" style="min-height:36px;padding:4px 10px;" data-speak="' + escHtml(w.english) + '">再生</button>' +
+          '</div>';
+      });
+    });
+    const body = document.getElementById('refBody');
+    body.innerHTML = html;
+    body.querySelectorAll('[data-speak]').forEach(b => {
+      b.onclick = () => speak(b.getAttribute('data-speak'));
+    });
+    document.getElementById('refModal').classList.add('open');
+  };
+  document.getElementById('closeRefBtn').onclick = () => document.getElementById('refModal').classList.remove('open');
+
+  // Password & Editor modal
+  function renderEditor() {
+    const body = document.getElementById('editBody');
+    if (!editorUnlocked) {
+      body.innerHTML = '<p>編集画面を開くにはパスワードを入力してください。</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<input type="password" id="pwInput" class="full-input" style="max-width:220px;" placeholder="パスワード" />' +
+        '<button type="button" class="btn btn-primary" id="pwSubmitBtn">開く</button>' +
+        '</div>' +
+        '<p id="pwErr" style="color:var(--vermilion);margin-top:8px;"></p>';
+      const submitPw = () => {
+        const val = document.getElementById('pwInput').value.trim();
+        if (val === '0721') { editorUnlocked = true; renderEditor(); }
+        else { document.getElementById('pwErr').textContent = 'パスワードが違います。'; }
+      };
+      document.getElementById('pwSubmitBtn').onclick = submitPw;
+      document.getElementById('pwInput').onkeydown = (ev) => { if (ev.key === 'Enter') submitPw(); };
+      document.getElementById('pwInput').focus();
+      return;
+    }
+
+    let html = '<div class="actions-row" style="margin-top:0;margin-bottom:12px;">' +
+      '<button type="button" class="btn ' + (editorTab === 'grammar' ? 'btn-primary' : '') + '" id="edTabGrammar">文法解説</button>' +
+      '<button type="button" class="btn ' + (editorTab === 'words' ? 'btn-primary' : '') + '" id="edTabWords">英文・和訳</button>' +
+      '<button type="button" class="btn btn-vermilion" id="resetAllBtn">初期データに戻す</button>' +
+      '</div>';
+
+    if (editorTab === 'grammar') {
+      html += '<div style="margin-bottom:14px;padding:12px;background:var(--bg);border-radius:8px;">' +
+        '<div style="font-weight:700;margin-bottom:6px;">文法解説を追加（空欄は【 】で囲む）</div>' +
+        '<select id="newGUnit" class="full-input" style="margin-bottom:8px;">' +
+        DEFAULT_UNITS.map(u => '<option value="' + u.id + '">' + escHtml(u.label) + '</option>').join('') +
+        '</select>' +
+        '<input id="newGSec" class="full-input" style="margin-bottom:8px;" placeholder="セクション名（例：1. 準動詞）" />' +
+        '<textarea id="newGText" class="full-input" rows="2" placeholder="解説文（例：分詞は【形容詞】に分類される。）"></textarea>' +
+        '<div class="actions-row"><button type="button" class="btn btn-primary" id="addGBtn">追加する</button></div>' +
+        '</div>';
+
+      grammarItems.forEach((g, idx) => {
+        html += '<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;">' +
+          '<div class="muted">' + escHtml(g.unitId) + ' · ' + escHtml(g.section) + '</div>';
+        if (g.kind === 'table' && g.tableRows) {
+          html += '<div style="font-weight:600;margin:4px 0;">' + escHtml(g.tableTitle || '') + '</div>' +
+            '<textarea class="full-input" rows="3" data-gtable-idx="' + idx + '">' + escHtml(g.tableRows.map(r => r.join(' | ')).join('\n')) + '</textarea>';
+        } else {
+          html += '<textarea class="full-input" rows="2" data-gtext-idx="' + idx + '">' + escHtml(g.text) + '</textarea>';
+        }
+        html += '<div class="actions-row">' +
+          '<button type="button" class="btn btn-primary" data-gsave="' + idx + '">保存</button>' +
+          '<button type="button" class="btn" data-gdel="' + idx + '">削除</button>' +
+          '</div></div>';
+      });
+    } else {
+      html += '<div style="margin-bottom:14px;padding:12px;background:var(--bg);border-radius:8px;">' +
+        '<div style="font-weight:700;margin-bottom:6px;">英文・和訳を追加</div>' +
+        '<select id="newWUnit" class="full-input" style="margin-bottom:8px;">' +
+        DEFAULT_UNITS.map(u => '<option value="' + u.id + '">' + escHtml(u.label) + '</option>').join('') +
+        '</select>' +
+        '<input id="newWJp" class="full-input" style="margin-bottom:8px;" placeholder="日本語訳" />' +
+        '<input id="newWEn" class="full-input" style="margin-bottom:8px;" placeholder="完成英文" />' +
+        '<div class="actions-row"><button type="button" class="btn btn-primary" id="addWBtn">追加する</button></div>' +
+        '</div>';
+
+      wordItems.forEach((w, idx) => {
+        html += '<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;">' +
+          '<div class="muted">' + escHtml(w.unitId) + ' · ' + escHtml(w.code) + '</div>' +
+          '<input class="full-input" style="margin:6px 0;" data-wjp-idx="' + idx + '" value="' + escHtml(w.japanese) + '" />' +
+          '<input class="full-input" data-wen-idx="' + idx + '" value="' + escHtml(w.english) + '" />' +
+          '<div class="actions-row">' +
+          '<button type="button" class="btn btn-primary" data-wsave="' + idx + '">保存</button>' +
+          '<button type="button" class="btn" data-wdel="' + idx + '">削除</button>' +
+          '</div></div>';
+      });
+    }
+
+    body.innerHTML = html;
+    document.getElementById('edTabGrammar').onclick = () => { editorTab = 'grammar'; renderEditor(); };
+    document.getElementById('edTabWords').onclick = () => { editorTab = 'words'; renderEditor(); };
+    document.getElementById('resetAllBtn').onclick = () => {
+      grammarItems = JSON.parse(JSON.stringify(DEFAULT_GRAMMAR));
+      wordItems = JSON.parse(JSON.stringify(DEFAULT_WORDS));
+      saveJson(LS_GRAMMAR, grammarItems);
+      saveJson(LS_WORDS, wordItems);
+      rebuildQueue();
+      renderEditor();
+    };
+
+    if (editorTab === 'grammar') {
+      document.getElementById('addGBtn').onclick = () => {
+        const unitId = document.getElementById('newGUnit').value;
+        const section = document.getElementById('newGSec').value.trim() || '追加問題';
+        const text = document.getElementById('newGText').value.trim();
+        if (!text) return;
+        grammarItems.push({ id: 'g-custom-' + Date.now(), unitId, section, kind: 'text', text });
+        saveJson(LS_GRAMMAR, grammarItems);
+        rebuildQueue();
+        renderEditor();
+      };
+      body.querySelectorAll('[data-gsave]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-gsave'));
+          const item = grammarItems[i];
+          if (item.kind === 'table') {
+            const raw = body.querySelector('[data-gtable-idx="' + i + '"]').value;
+            item.tableRows = raw.split('\n').map(l => l.split('|').map(c => c.trim()));
+          } else {
+            item.text = body.querySelector('[data-gtext-idx="' + i + '"]').value;
+          }
+          saveJson(LS_GRAMMAR, grammarItems);
+          rebuildQueue();
+        };
+      });
+      body.querySelectorAll('[data-gdel]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-gdel'));
+          grammarItems.splice(i, 1);
+          saveJson(LS_GRAMMAR, grammarItems);
+          rebuildQueue();
+          renderEditor();
+        };
+      });
+    } else {
+      document.getElementById('addWBtn').onclick = () => {
+        const unitId = document.getElementById('newWUnit').value;
+        const japanese = document.getElementById('newWJp').value.trim();
+        const english = document.getElementById('newWEn').value.trim();
+        if (!japanese || !english) return;
+        wordItems.push({ id: 'w-custom-' + Date.now(), unitId, section: '追加問題', code: '追加', japanese, english });
+        saveJson(LS_WORDS, wordItems);
+        rebuildQueue();
+        renderEditor();
+      };
+      body.querySelectorAll('[data-wsave]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-wsave'));
+          wordItems[i].japanese = body.querySelector('[data-wjp-idx="' + i + '"]').value;
+          wordItems[i].english = body.querySelector('[data-wen-idx="' + i + '"]').value;
+          saveJson(LS_WORDS, wordItems);
+          rebuildQueue();
+        };
+      });
+      body.querySelectorAll('[data-wdel]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.getAttribute('data-wdel'));
+          wordItems.splice(i, 1);
+          saveJson(LS_WORDS, wordItems);
+          rebuildQueue();
+          renderEditor();
+        };
+      });
+    }
+  }
+
+  document.getElementById('openEditBtn').onclick = () => {
+    renderEditor();
+    document.getElementById('editModal').classList.add('open');
+  };
+  document.getElementById('closeEditBtn').onclick = () => document.getElementById('editModal').classList.remove('open');
+
+  rebuildQueue();
+})();
+</script>
+<script>
+(() => {
+  const wrap=document.querySelector('main.wrap'), normalBtn=document.getElementById('normalModeBtn'), taishoBtn=document.getElementById('taishoModeBtn'), studentBtn=document.getElementById('studentModeBtn');
+  let taishoMode=false;
+  function setMode(on){taishoMode=on==='taisho';wrap.classList.toggle('taisho-mode',taishoMode);wrap.classList.toggle('gallery-mode',on==='students');normalBtn.classList.toggle('active',on==='normal');taishoBtn.classList.toggle('active',on==='taisho');studentBtn.classList.toggle('active',on==='students');}
+  normalBtn.onclick=()=>setMode('normal');taishoBtn.onclick=()=>setMode('taisho');studentBtn.onclick=()=>setMode('students');
+  const CHARS=[
+    ['月見里 らん',18,'01_ran_yamanashi.png'],['比嘉 ちゅら',23,'02_chura_higa.png'],['クララ・フォン・ローゼン',29,'03_clara_von_rosen.png'],['百目鬼 くるみ',36,'04_kurumi_domeki.png'],['新垣 真鶴',44,'05_mazuru_arakaki.png'],['ソフィア・オルロワ',53,'06_sofia_orlova.png'],['御手洗 ぎん',63,'07_gin_mitarai.png'],['エリザベス・蘭・スミス',74,'08_elizabeth_ran_smith.png'],['尚 珊瑚',86,'09_sango_sho.png'],['瑪麗亜・ド・ラ・クロワ',99,'10_maria_de_la_croix.png'],['九十九 帝',114,'11_mikado_tsukumo.png']
+  ].map((c,i)=>({name:c[0],r:c[1],img:new Image(),tier:i+1}));
+  CHARS.forEach((c,i)=>c.img.src=`taisho-characters/tier-${String(i+1).padStart(2,'0')}.png`);
+  const bios=[
+    ['本土','紫矢絣の着物・臙脂色の袴・大きな赤リボン'],['沖縄','紅型着物・紺色の袴・ハイビスカスの髪飾り'],['ドイツ系','白ブラウス・深緑の袴・丸眼鏡'],['本土','黒紫のゴシック着物・黒袴・アンティークブローチ'],['沖縄','黄色と浅葱色の紅型着物・藍色の袴・黄金簪'],['ロシア系','銀髪・白と氷青の着物・白ファー襟'],['本土','暗色の縞着物・黒袴・ウールケープ'],['日英ハーフ','花柄袴・レースブラウス・大きな桃色リボン'],['沖縄','紅と金の琉球紅型着物・赤珊瑚の髪飾り'],['フランス系','ボルドーのベレー帽・生成りブラウス・オリーブ袴'],['本土','黒金刺繍の着物・真紅袴・生徒会腕章']
+  ];
+  document.getElementById('studentGrid').innerHTML=CHARS.map((c,i)=>`<article class="student-card"><div class="student-portrait"><img src="taisho-characters/tier-${String(i+1).padStart(2,'0')}.png" alt="${c.name}のキャラクターシート正面立ち絵"></div><h3>${String(i+1).padStart(2,'0')}｜${c.name}</h3><p>Tier ${i+1} ・ ${bios[i][0]}</p><p>${bios[i][1]}</p></article>`).join('');
+  const canvas=document.getElementById('taishoCanvas'),ctx=canvas.getContext('2d'),W=310,H=500,deadY=76;
+  let score=0,preview=1,dropX=W/2,over=false,overSince=0,items=[],particles=[],bombs=[],shake=0,missFlash=0;
+  const updateScore=()=>document.getElementById('taishoScore').textContent=score;
+  if(window.Matter){
+    const {Engine,World,Bodies,Body,Events}=Matter,engine=Engine.create();engine.gravity.y=1.05;
+    World.add(engine.world,[Bodies.rectangle(W/2,H+15,W,30,{isStatic:true}),Bodies.rectangle(-10,H/2,20,H,{isStatic:true}),Bodies.rectangle(W+10,H/2,20,H,{isStatic:true})]);
+    function create(tier,x,y){const c=CHARS[tier-1],body=Bodies.circle(x,y,c.r,{label:'girl',restitution:.16,friction:.2,density:.001,sleepThreshold:60});body.tier=tier;body.merging=false;items.push(body);World.add(engine.world,body);}
+    function drop(){if(!taishoMode||over)return;const c=CHARS[preview-1];create(preview,Math.max(c.r+4,Math.min(W-c.r-4,dropX)),deadY-c.r-8);preview=1+Math.floor(Math.random()*5);}
+    canvas.addEventListener('pointermove',e=>{const rect=canvas.getBoundingClientRect();dropX=(e.clientX-rect.left)*W/rect.width;});
+    window.addEventListener('keydown',e=>{if(!taishoMode)return;if(e.key==='ArrowLeft'){dropX-=15;e.preventDefault()}if(e.key==='ArrowRight'){dropX+=15;e.preventDefault()}});
+    Events.on(engine,'collisionStart',event=>event.pairs.forEach(({bodyA:a,bodyB:b})=>{if(a.label!=='girl'||b.label!=='girl'||a.tier!==b.tier||a.merging||b.merging||a.bombTarget||b.bombTarget)return;a.merging=b.merging=true;const tier=a.tier,x=(a.position.x+b.position.x)/2,y=(a.position.y+b.position.y)/2;World.remove(engine.world,a);World.remove(engine.world,b);items=items.filter(v=>v!==a&&v!==b);if(tier===11){score+=66}else{score+=tier*3;create(tier+1,x,y)}updateScore()}));
+    function onQuizWrong(){if(!taishoMode||over)return;const live=items.filter(b=>!b.bombTarget);if(!live.length){missFlash=45;return}const target=live[Math.floor(Math.random()*live.length)];target.bombTarget=true;const {x,y}=target.position;bombs.push({x,y,t:0,target});setTimeout(()=>{if(!items.includes(target))return;World.remove(engine.world,target);items=items.filter(b=>b!==target);bombs=bombs.filter(v=>v.target!==target);for(let i=0;i<44;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,life:30+Math.random()*30,max:60,size:2+Math.random()*4,color:['#c7442f','#e9a345','#f7df9c','#77716b'][i%4]})}shake=9;try{const ac=onQuizWrong.ac||(onQuizWrong.ac=new(window.AudioContext||window.webkitAudioContext)()),o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(135,ac.currentTime);o.frequency.exponentialRampToValueAtTime(38,ac.currentTime+.38);g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.42);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.42)}catch(_){}for(const b of items){if(b===target)continue;const dx=b.position.x-x,dy=b.position.y-y,d=Math.hypot(dx,dy);if(d<250){const power=(.00006+(.00016*(1-d/250)))*b.mass;Body.applyForce(b,b.position,{x:dx/Math.max(24,d)*power*1000,y:dy/Math.max(24,d)*power*1000-.00008*b.mass})}}},250)}
+    document.getElementById('taishoReset').onclick=()=>{items.forEach(b=>World.remove(engine.world,b));items=[];particles=[];bombs=[];over=false;overSince=0;score=0;updateScore()};
+    let prev=performance.now();function draw(now){Engine.update(engine,Math.min(32,now-prev));prev=now;ctx.save();if(shake>.2){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88}else shake=0;ctx.clearRect(0,0,W,H);ctx.fillStyle='#eee6d5';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#b0342c';ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(0,deadY);ctx.lineTo(W,deadY);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#8d3028';ctx.font='10px sans-serif';ctx.fillText('DEAD LINE',5,deadY-5);
+      if(taishoMode&&!over){const c=CHARS[preview-1];ctx.strokeStyle='#64735a88';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(dropX,0);ctx.lineTo(dropX,deadY-4);ctx.stroke();ctx.setLineDash([]);drawGirl(preview,dropX,39,c.r*.68,.55)}
+      items.forEach(b=>drawGirl(b.tier,b.position.x,b.position.y,CHARS[b.tier-1].r,1));
+      bombs.forEach(v=>{v.t++;ctx.strokeStyle='#c9231c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(v.target.position.x,v.target.position.y,CHARS[v.target.tier-1].r+7+Math.sin(v.t*.45)*3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b51e18';ctx.font='bold 17px sans-serif';ctx.textAlign='center';ctx.fillText('喝！',v.target.position.x,v.target.position.y-CHARS[v.target.tier-1].r-12);ctx.textAlign='left'});
+      particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});particles=particles.filter(p=>p.life>0);ctx.globalAlpha=1;
+      if(missFlash>0){missFlash--;ctx.fillStyle='#a63128';ctx.textAlign='center';ctx.font='bold 17px sans-serif';ctx.fillText('不発！',W/2,H/2);ctx.textAlign='left'}
+      if(items.some(b=>b.position.y-CHARS[b.tier-1].r<deadY)){overSince||=now;if(now-overSince>2000)over=true}else overSince=0;
+      if(over){ctx.fillStyle='#32271dcc';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff5dc';ctx.textAlign='center';ctx.font='bold 17px sans-serif';ctx.fillText('ゲーム終了',W/2,H/2-5);ctx.font='12px sans-serif';ctx.fillText('「箱を片付ける」で再開',W/2,H/2+18);ctx.textAlign='left'}ctx.restore();requestAnimationFrame(draw)}
+    function drawGirl(tier,x,y,r,alpha){const c=CHARS[tier-1];if(!c.img.complete||!c.img.naturalWidth)return;ctx.save();ctx.globalAlpha=alpha;const ih=Math.max(r*2.25,28),iw=ih*c.img.naturalWidth/c.img.naturalHeight;ctx.drawImage(c.img,x-iw/2,y-ih/2,iw,ih);ctx.fillStyle='#49382a';ctx.font=`bold ${Math.max(8,Math.min(10,r*.24))}px sans-serif`;ctx.textAlign='center';ctx.fillText(c.name.length>9?c.name.slice(0,8)+'…':c.name,x,y+ih*.52);ctx.restore()}
+    window.TaishoGame={setMode,onQuizCorrect:drop,onQuizWrong,reset:()=>document.getElementById('taishoReset').click(),CHARACTERS:CHARS};requestAnimationFrame(draw);
+  } else {document.getElementById('taishoBoard').innerHTML='<p style="padding:16px">ゲームの物理ライブラリを読み込めませんでした。</p>';window.TaishoGame={setMode,onQuizCorrect(){},onQuizWrong(){},reset(){}};}
+})();
+</script>
+<script>
+(() => {
+  const audio=document.getElementById('studyBgm'),button=document.getElementById('bgmToggle');
+  button.addEventListener('click',async()=>{
+    if(audio.paused){
+      try{await audio.play();button.textContent='Ⅱ 時代遅れを停止';button.setAttribute('aria-pressed','true');}
+      catch(_){button.textContent='▶ 再生できませんでした';button.setAttribute('aria-pressed','false');}
+    }else{audio.pause();audio.currentTime=0;button.textContent='▶ 時代遅れを再生';button.setAttribute('aria-pressed','false');}
+  });
+  audio.addEventListener('ended',()=>{button.textContent='▶ 時代遅れを再生';button.setAttribute('aria-pressed','false');});
+})();
+</script>
+</body>
+</html>
+
