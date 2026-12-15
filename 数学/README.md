@@ -38,3 +38,7 @@ python -m http.server 8000
 
 PDFの日本語ファイル名や空白・括弧を変更する場合は、`app.js` の `documents` にある `path` も同じ名前へ更新してください。Three.js はCDNから読み込みます。
 
+
+## PDF一覧の自動更新
+
+サイトはGitHub APIから `数学/線形代数/` と `数学/微分積分/` 内のPDFを読み込みます。PDFを追加したらファイルをGitHubへpushするだけで一覧に反映され、`app.js` の一覧編集は不要です。公開リポジトリを前提としています。

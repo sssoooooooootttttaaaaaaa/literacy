@@ -1,48 +1,80 @@
-const documents = [
-  { category: "線形代数", name: "senkeioyo_cs_08 (1).pdf", path: "線形代数/senkeioyo_cs_08%20(1).pdf" },
-  { category: "線形代数", name: "senkeioyo_cs_09 (1).pdf", path: "線形代数/senkeioyo_cs_09%20(1).pdf" },
-  { category: "線形代数", name: "senkeioyo_cs_10 (2).pdf", path: "線形代数/senkeioyo_cs_10%20(2).pdf" },
-  { category: "線形代数", name: "senkeioyo_cs_11 (1).pdf", path: "線形代数/senkeioyo_cs_11%20(1).pdf" },
-  { category: "線形代数", name: "senkeioyo_cs_12 (1).pdf", path: "線形代数/senkeioyo_cs_12%20(1).pdf" },
-  { category: "線形代数", name: "senkeioyo_kimatumae kadai.pdf", path: "線形代数/senkeioyo_kimatumae%20kadai.pdf" },
-  { category: "微分積分", name: "biseki_2a_2026_08 (1).pdf", path: "微分積分/biseki_2a_2026_08%20(1).pdf" },
-  { category: "微分積分", name: "biseki_2a_2026_09.pdf", path: "微分積分/biseki_2a_2026_09.pdf" },
-  { category: "微分積分", name: "biseki_2a_2026_10 (1).pdf", path: "微分積分/biseki_2a_2026_10%20(1).pdf" },
-  { category: "微分積分", name: "biseki_2a_2026_11.pdf", path: "微分積分/biseki_2a_2026_11.pdf" },
-  { category: "微分積分", name: "biseki_a_2026_kimatumae kadai.pdf", path: "微分積分/biseki_a_2026_kimatumae%20kadai.pdf" },
-];
-
+const GITHUB_REPO = "sssoooooooootttttaaaaaaa/literacy";
+const GITHUB_REF = "main";
+const SUBJECTS = ["線形代数", "微分積分"];
 const groups = document.querySelector("#file-groups");
 const frame = document.querySelector("#pdf-frame");
-document.querySelector(".sidebar-heading .count").textContent = `${String(documents.length).padStart(2, "0")} FILES`;
+const fileCount = document.querySelector(".sidebar-heading .count");
+let documents = [];
 let selected = 0;
-for (const category of [...new Set(documents.map((doc) => doc.category))]) {
-  const list = documents.map((doc, index) => ({ ...doc, index })).filter((doc) => doc.category === category);
-  const heading = document.createElement("div");
-  heading.className = "group-title";
-  heading.innerHTML = `<span>${category}</span><small>${String(list.length).padStart(2, "0")}</small>`;
-  groups.append(heading);
-  for (const doc of list) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `file-item${doc.index === selected ? " active" : ""}`;
-    button.innerHTML = `<span class="pdf-icon">PDF</span><span class="file-label" title="${doc.name}">${doc.name}</span>`;
-    button.addEventListener("click", () => selectDocument(doc.index));
-    groups.append(button);
+
+groups.textContent = "PDF一覧を読み込み中…";
+
+async function loadDocuments() {
+  const lists = await Promise.all(SUBJECTS.map(async (category) => {
+    const path = ["数学", category].map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${path}?ref=${GITHUB_REF}`;
+    const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) throw new Error(`GitHub API ${response.status}: ${category}`);
+    const entries = await response.json();
+    return entries
+      .filter((entry) => entry.type === "file" && entry.name.toLowerCase().endsWith(".pdf"))
+      .map((entry) => ({ category, name: entry.name, path: `${encodeURIComponent(category)}/${encodeURIComponent(entry.name)}` }));
+  }));
+
+  documents = lists.flat();
+  if (!documents.length) throw new Error("PDFが見つかりませんでした。");
+  renderDocuments();
+  selectDocument(0);
+}
+
+function renderDocuments() {
+  groups.replaceChildren();
+  fileCount.textContent = `${String(documents.length).padStart(2, "0")} FILES`;
+  for (const category of SUBJECTS) {
+    const list = documents.map((doc, index) => ({ ...doc, index })).filter((doc) => doc.category === category);
+    if (!list.length) continue;
+    const heading = document.createElement("div");
+    heading.className = "group-title";
+    const title = document.createElement("span");
+    title.textContent = category;
+    const count = document.createElement("small");
+    count.textContent = String(list.length).padStart(2, "0");
+    heading.append(title, count);
+    groups.append(heading);
+    for (const doc of list) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `file-item${doc.index === selected ? " active" : ""}`;
+      const icon = document.createElement("span");
+      icon.className = "pdf-icon";
+      icon.textContent = "PDF";
+      const label = document.createElement("span");
+      label.className = "file-label";
+      label.title = doc.name;
+      label.textContent = doc.name;
+      button.append(icon, label);
+      button.addEventListener("click", () => selectDocument(doc.index));
+      groups.append(button);
+    }
   }
 }
 
 function selectDocument(index) {
   selected = index;
   const doc = documents[index];
+  if (!doc) return;
   frame.src = `${doc.path}#zoom=70`;
   document.querySelector("#current-category").textContent = doc.category;
   document.querySelector("#file-name").textContent = doc.name;
-  const open = document.querySelector("#open-pdf");
-  open.href = doc.path;
+  document.querySelector("#open-pdf").href = doc.path;
   document.querySelectorAll(".file-item").forEach((item, itemIndex) => item.classList.toggle("active", itemIndex === index));
 }
 
+loadDocuments().catch((error) => {
+  console.error("PDF一覧を読み込めませんでした", error);
+  groups.textContent = "一覧を取得できません。GitHub Pagesの接続を確認してください。";
+  fileCount.textContent = "ERROR";
+});
 const layer = document.querySelector("#model-layer");
 const canvas = document.querySelector("#model-canvas");
 const message = document.querySelector("#model-message");
@@ -194,4 +226,3 @@ function stopTsumo() {
 
 document.querySelector("#tsumo-button").addEventListener("click", startTsumo);
 window.addEventListener("keydown", (event) => { if (event.key === "Escape" && instances.length) stopTsumo(); });
-
