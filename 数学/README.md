@@ -22,7 +22,9 @@ python -m http.server 8000
 ├── 線形代数/
 │   ├── senkeioyo_cs_08 (1).pdf
 │   ├── senkeioyo_cs_09 (1).pdf
-│   └── senkeioyo_cs_10 (2).pdf
+│   ├── senkeioyo_cs_10 (2).pdf
+│   ├── senkeioyo_cs_11.pdf
+│   └── senkeioyo_kimatumae kadai.pdf
 ├── 微分積分/
 │   ├── biseki_2a_2026_08 (1).pdf
 │   ├── biseki_2a_2026_09.pdf
@@ -35,3 +37,4 @@ python -m http.server 8000
 ```
 
 PDFの日本語ファイル名や空白・括弧を変更する場合は、`app.js` の `documents` にある `path` も同じ名前へ更新してください。Three.js はCDNから読み込みます。
+

@@ -2,7 +2,8 @@ const documents = [
   { category: "線形代数", name: "senkeioyo_cs_08 (1).pdf", path: "線形代数/senkeioyo_cs_08%20(1).pdf" },
   { category: "線形代数", name: "senkeioyo_cs_09 (1).pdf", path: "線形代数/senkeioyo_cs_09%20(1).pdf" },
   { category: "線形代数", name: "senkeioyo_cs_10 (2).pdf", path: "線形代数/senkeioyo_cs_10%20(2).pdf" },
-  { category: "線形代数", name: "senkeioyo_cs_11.pdf", path: "線形代数/senkeioyo_cs_11.pdf" },
+  { category: "線形代数", name: "senkeioyo_cs_11 (1).pdf", path: "線形代数/senkeioyo_cs_11%20(1).pdf" },
+  { category: "線形代数", name: "senkeioyo_cs_12 (1).pdf", path: "線形代数/senkeioyo_cs_12%20(1).pdf" },
   { category: "線形代数", name: "senkeioyo_kimatumae kadai.pdf", path: "線形代数/senkeioyo_kimatumae%20kadai.pdf" },
   { category: "微分積分", name: "biseki_2a_2026_08 (1).pdf", path: "微分積分/biseki_2a_2026_08%20(1).pdf" },
   { category: "微分積分", name: "biseki_2a_2026_09.pdf", path: "微分積分/biseki_2a_2026_09.pdf" },
@@ -193,3 +194,4 @@ function stopTsumo() {
 
 document.querySelector("#tsumo-button").addEventListener("click", startTsumo);
 window.addEventListener("keydown", (event) => { if (event.key === "Escape" && instances.length) stopTsumo(); });
+
