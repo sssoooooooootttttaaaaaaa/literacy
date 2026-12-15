@@ -1,0 +1,13 @@
+---
+layout: null
+---
+[
+{% assign first_pdf = true %}
+{% for file in site.static_files %}
+{% if file.extname == ".pdf" and file.path contains "数学/線形代数/" %}
+{% unless first_pdf %},{% endunless %}{"category":"線形代数","name":{{ file.name | jsonify }}}{% assign first_pdf = false %}
+{% elsif file.extname == ".pdf" and file.path contains "数学/微分積分/" %}
+{% unless first_pdf %},{% endunless %}{"category":"微分積分","name":{{ file.name | jsonify }}}{% assign first_pdf = false %}
+{% endif %}
+{% endfor %}
+]

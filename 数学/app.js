@@ -1,5 +1,3 @@
-const GITHUB_REPO = "sssoooooooootttttaaaaaaa/literacy";
-const GITHUB_REF = "main";
 const SUBJECTS = ["線形代数", "微分積分"];
 const groups = document.querySelector("#file-groups");
 const frame = document.querySelector("#pdf-frame");
@@ -10,18 +8,12 @@ let selected = 0;
 groups.textContent = "PDF一覧を読み込み中…";
 
 async function loadDocuments() {
-  const lists = await Promise.all(SUBJECTS.map(async (category) => {
-    const path = ["数学", category].map(encodeURIComponent).join("/");
-    const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${path}?ref=${GITHUB_REF}`;
-    const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) throw new Error(`GitHub API ${response.status}: ${category}`);
-    const entries = await response.json();
-    return entries
-      .filter((entry) => entry.type === "file" && entry.name.toLowerCase().endsWith(".pdf"))
-      .map((entry) => ({ category, name: entry.name, path: `${encodeURIComponent(category)}/${encodeURIComponent(entry.name)}` }));
-  }));
-
-  documents = lists.flat();
+  const response = await fetch("pdf-index.json", { cache: "no-store" });
+  if (!response.ok) throw new Error(`PDF一覧 ${response.status}`);
+  const index = await response.json();
+  documents = index
+    .filter((doc) => SUBJECTS.includes(doc.category) && doc.name.toLowerCase().endsWith(".pdf"))
+    .map((doc) => ({ ...doc, path: `${encodeURIComponent(doc.category)}/${encodeURIComponent(doc.name)}` }));
   if (!documents.length) throw new Error("PDFが見つかりませんでした。");
   renderDocuments();
   selectDocument(0);
@@ -72,7 +64,7 @@ function selectDocument(index) {
 
 loadDocuments().catch((error) => {
   console.error("PDF一覧を読み込めませんでした", error);
-  groups.textContent = "一覧を取得できません。GitHub Pagesの接続を確認してください。";
+  groups.textContent = "PDF一覧を読み込めません。GitHub Pagesの更新後に再読み込みしてください。";
   fileCount.textContent = "ERROR";
 });
 const layer = document.querySelector("#model-layer");
