@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>フランス語 会話暗記シート (Leçon 7–12) 検索アプリ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      touch-action: pan-x pan-y;
+    }
+    /* トリコロール・アクセントバー */
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #002395 0%, #002395 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ed2939 66.6%, #ed2939 100%);
+    }
+    /* ハイライト表示 */
+    mark.highlight {
+      background-color: #fef08a;
+      color: #854d0e;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    /* スクロールバー非表示（タブ用） */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* iPhoneのセーフエリア対応 */
+    .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- トップのトリコロールバー -->
+  <div class="tricolor-bar w-full sticky top-0 z-50"></div>
+
+  <!-- ヘッダー（スマホで省スペース化） -->
+  <header class="bg-white border-b border-slate-200 sticky top-[5px] z-40 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-4">
+      <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#002395] text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow-sm shrink-0">FR</div>
+          <div>
+            <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight">仏会話 暗記検索</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500">Leçon 7–12 ｜ 仏・発音・日</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="number-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-[#002395] text-white text-xs font-semibold hover:bg-blue-900">数字変換</button>
+          <span id="result-count" class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap">
+            全 0 件
+          </span>
+        </div>
+      </div>
+
+      <!-- 検索バー（text-base以上でiOS自動ズームを防止） -->
+      <div class="relative mb-2">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <svg class="h-4 w-4 sm:h-5 sm:w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="search-input"
+          enterkeyhint="search"
+          autocomplete="off"
+          placeholder="検索 (例: うい 宿題 / ふぉんせ)"
+          class="block w-full pl-9 sm:pl-11 pr-10 py-2.5 sm:py-3 border border-slate-300 rounded-xl bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002395] focus:border-[#002395] focus:bg-white transition text-base"
+        >
+        <button
+          id="clear-btn"
+          type="button"
+          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#ed2939] transition"
+          aria-label="検索をクリア"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- 単語予測サジェスト ドロップダウン -->
+        <div
+          id="suggestions-box"
+          class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-50 max-h-64 overflow-y-auto divide-y divide-slate-100"
+        ></div>
+      </div>
+
+      <!-- あいまい発音検索ヒント ＆ クイック検索チップ（スマホは1行横スクロール） -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-1.5 text-xs">
+        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-blue-50 text-[#002395] border border-blue-200 font-semibold whitespace-nowrap shrink-0">
+          💡 あいまいON
+        </span>
+        <button type="button" data-quick="うい" class="quick-chip px-2.5 py-1 rounded-full bg-slate-100 active:bg-blue-200 hover:bg-blue-100 hover:text-[#002395] text-slate-700 border border-slate-200 whitespace-nowrap shrink-0 transition">うい</button>
+        <button type="button" data-quick="ふぉんせ" class="quick-chip px-2.5 py-1 rounded-full bg-slate-100 active:bg-blue-200 hover:bg-blue-100 hover:text-[#002395] text-slate-700 border border-slate-200 whitespace-nowrap shrink-0 transition">ふぉんせ</button>
+        <button type="button" data-quick="あべっく" class="quick-chip px-2.5 py-1 rounded-full bg-slate-100 active:bg-blue-200 hover:bg-blue-100 hover:text-[#002395] text-slate-700 border border-slate-200 whitespace-nowrap shrink-0 transition">あべっく</button>
+        <button type="button" data-quick="ぼんじゅる" class="quick-chip px-2.5 py-1 rounded-full bg-slate-100 active:bg-blue-200 hover:bg-blue-100 hover:text-[#002395] text-slate-700 border border-slate-200 whitespace-nowrap shrink-0 transition">ぼんじゅる</button>
+        <button type="button" data-quick="しるぶぷれ" class="quick-chip px-2.5 py-1 rounded-full bg-slate-100 active:bg-blue-200 hover:bg-blue-100 hover:text-[#002395] text-slate-700 border border-slate-200 whitespace-nowrap shrink-0 transition">しるぶぷれ</button>
+      </div>
+
+      <!-- Leçon フィルタタブ（タップしやすい高さ） -->
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full pb-0.5" id="lesson-tabs">
+          <button data-lesson="all" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-[#002395] text-white shadow-sm">すべて</button>
+          <button data-lesson="7" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.7</button>
+          <button data-lesson="8" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.8</button>
+          <button data-lesson="9" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.9</button>
+          <button data-lesson="10" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.10</button>
+          <button data-lesson="11" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.11</button>
+          <button data-lesson="12" class="lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200">L.12</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="number-panel" class="hidden fixed right-3 top-16 z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl" aria-label="数字変換">
+    <div class="flex items-center justify-between mb-3"><h2 class="font-bold text-slate-900">数字をフランス語に変換</h2><button id="number-close" type="button" class="text-slate-500 text-xl" aria-label="閉じる">×</button></div>
+    <input id="number-input" type="number" min="0" max="999999" inputmode="numeric" placeholder="例: 82" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-[#002395]">
+    <p id="number-output" class="mt-3 min-h-6 font-bold text-[#002395]" aria-live="polite"></p><p class="text-xs text-slate-500 mt-1">0〜999,999</p>
+  </section>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 pb-8">
+    <!-- 検索結果リスト -->
+    <div id="cards-container" class="space-y-3 sm:space-y-4">
+      <!-- JavaScriptで動的に生成 -->
+    </div>
+
+    <!-- 0件表示 -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-base font-bold text-slate-700 mb-1">一致するフレーズが見つかりませんでした</h3>
+      <p class="text-sm text-slate-500 mb-4">別のキーワード（フランス語・ひらがな・カタカナ・日本語）をお試しください。</p>
+      <button id="reset-empty-btn" class="px-4 py-2 bg-[#002395] text-white text-sm font-medium rounded-lg hover:bg-blue-900 transition">
+        検索条件をリセット
+      </button>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-4">
+    <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
+      フランス語 会話暗記シート（Leçon 7–12）検索アプリ
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 検索・あいまい発音正規化ユーティリティ
+    // (正規表現リテラル・エスケープ文字・テンプレートリテラルを使わず安全に実装)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .split('&').join('&amp;')
+        .split('<').join('&lt;')
+        .split('>').join('&gt;')
+        .split('"').join('&quot;')
+        .split("'").join('&#39;');
+    }
+
+    function isWhitespaceChar(ch) {
+      const code = ch.charCodeAt(0);
+      return code <= 32 || code === 160 || code === 12288;
+    }
+
+    function splitTerms(str) {
+      const terms = [];
+      let current = '';
+      const s = String(str === null || str === undefined ? '' : str);
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (isWhitespaceChar(ch)) {
+          if (current.length > 0) {
+            terms.push(current);
+            current = '';
+          }
+        } else {
+          current += ch;
+        }
+      }
+      if (current.length > 0) {
+        terms.push(current);
+      }
+      return terms;
+    }
+
+    function hiraToKata(str) {
+      const s = String(str === null || str === undefined ? '' : str);
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        const code = s.charCodeAt(i);
+        if (code >= 0x3041 && code <= 0x3096) {
+          out += String.fromCharCode(code + 0x60);
+        } else {
+          out += s[i];
+        }
+      }
+      return out;
+    }
+
+    function normalizeFrench(str) {
+      const base = String(str === null || str === undefined ? '' : str).toLowerCase();
+      const decomposed = typeof base.normalize === 'function' ? base.normalize('NFD') : base;
+      let out = '';
+      for (let i = 0; i < decomposed.length; i++) {
+        const code = decomposed.charCodeAt(i);
+        // 結合ダイアクリティカルマーク (アクセント記号) を除去
+        if (code >= 0x0300 && code <= 0x036f) continue;
+        out += decomposed[i];
+      }
+      return out.split('œ').join('oe').split('æ').join('ae');
+    }
+
+    function normalizeForSearch(str) {
+      const kata = hiraToKata(normalizeFrench(str));
+      let out = '';
+      for (let i = 0; i < kata.length; i++) {
+        if (!isWhitespaceChar(kata[i])) {
+          out += kata[i];
+        }
+      }
+      return out;
+    }
+
+    // あいまい発音検索で無視する記号・長音の文字コード一覧
+    const STRIP_PRON_CODES = new Set([
+      0x30fc, // ー
+      0x2015, // ―
+      0x2010, // ‐
+      0xff0d, // －
+      0x002d, // -
+      0x30fb, // ・
+      0x3001, // 、
+      0x3002, // 。
+      0xff01, // ！
+      0xff1f, // ？
+      0x0021, // !
+      0x003f, // ?
+      0x002c, // ,
+      0x002e, // .
+      0x0027, // '
+      0x2019, // ’
+      0x0028, // (
+      0x0029, // )
+      0xff08, // （
+      0xff09, // ）
+      0x005b, // [
+      0x005d  // ]
+    ]);
+
+    // 似た発音表記を統一するための置換テーブル
+    const PRON_REPLACEMENTS = [
+      ['ヴァ', 'バ'], ['ヴィ', 'ビ'], ['ヴ', 'ブ'], ['ヴェ', 'ベ'], ['ヴォ', 'ボ'],
+      ['ファ', 'フ'], ['フォ', 'フ'],
+      ['テュ', 'チ'], ['チュ', 'チ'], ['トゥ', 'ト'],
+      ['デュ', 'ジ'], ['ジュ', 'ジ'], ['ドゥ', 'ド'],
+      ['ヂ', 'ジ'], ['ヅ', 'ズ'],
+      ['ァ', 'ア'], ['ィ', 'イ'], ['ゥ', 'ウ'], ['ェ', 'エ'], ['ォ', 'オ'],
+      ['ャ', 'ヤ'], ['ュ', 'ユ'], ['ョ', 'ヨ'],
+      ['ッ', '']
+    ];
+
+    // あいまい発音検索用の正規化（似た発音を同じ文字に統一）
+    function normalizePronunciation(str) {
+      const kata = hiraToKata(str);
+      let s = '';
+      for (let i = 0; i < kata.length; i++) {
+        const ch = kata[i];
+        const code = ch.charCodeAt(0);
+        if (isWhitespaceChar(ch) || STRIP_PRON_CODES.has(code)) continue;
+        s += ch;
+      }
+      for (let i = 0; i < PRON_REPLACEMENTS.length; i++) {
+        const pair = PRON_REPLACEMENTS[i];
+        s = s.split(pair[0]).join(pair[1]);
+      }
+      return s;
+    }
+
+    // 聞こえ方の揺れエイリアスマップ
+    const PRON_ALIAS_MAP = [
+      { key: 'français', aliases: ['ふらんせ', 'ふぉんせ', 'ふぁんせ', 'ふらんす', 'ふぉんす'] },
+      { key: 'oui', aliases: ['うい', 'うぃ', 'わい'] },
+      { key: 'avec', aliases: ['あべっく', 'あヴぇっく', 'あべ'] },
+      { key: 'bonjour', aliases: ['ぼんじゅる', 'ぼんじゅーる', 'ぼんじょーる'] },
+      { key: "s'il vous plaît", aliases: ['しるぶぷれ', 'しるヴぷれ', 'すぃるぶぷれ'] },
+      { key: 'tu', aliases: ['てゅ', 'ちゅ', 'とぅ'] }
+    ];
+
+    // 検索クエリにマッチする部分を <mark> でハイライト（アクセント・かな違い・複数単語対応）
+    function highlightText(text, query) {
+      const safeStr = String(text === null || text === undefined ? '' : text);
+      const safeText = escapeHtml(safeStr);
+      const terms = splitTerms(query);
+      if (terms.length === 0) return safeText;
+
+      let normText = '';
+      const map = [];
+
+      for (let i = 0; i < safeStr.length; i++) {
+        const normCh = normalizeForSearch(safeStr[i]);
+        for (let j = 0; j < normCh.length; j++) {
+          map.push(i);
+          normText += normCh[j];
+        }
+      }
+
+      const ranges = [];
+      for (let t = 0; t < terms.length; t++) {
+        const normQuery = normalizeForSearch(terms[t]);
+        if (!normQuery) continue;
+        let startIdx = 0;
+        while ((startIdx = normText.indexOf(normQuery, startIdx)) !== -1) {
+          const endIdx = startIdx + normQuery.length - 1;
+          ranges.push([map[startIdx], map[endIdx] + 1]);
+          startIdx += normQuery.length;
+        }
+      }
+
+      if (ranges.length === 0) return safeText;
+
+      ranges.sort(function (a, b) {
+        return a[0] - b[0];
+      });
+
+      const merged = [ranges[0]];
+      for (let i = 1; i < ranges.length; i++) {
+        const last = merged[merged.length - 1];
+        if (ranges[i][0] <= last[1]) {
+          last[1] = Math.max(last[1], ranges[i][1]);
+        } else {
+          merged.push(ranges[i]);
+        }
+      }
+
+      let result = '';
+      let cursor = 0;
+      for (let i = 0; i < merged.length; i++) {
+        const s = merged[i][0];
+        const e = merged[i][1];
+        result += escapeHtml(safeStr.slice(cursor, s));
+        result += '<mark class="highlight">' + escapeHtml(safeStr.slice(s, e)) + '</mark>';
+        cursor = e;
+      }
+      result += escapeHtml(safeStr.slice(cursor));
+      return result;
+    }
+
+    // =========================================================================
+    // 2. 会話データ (Leçon 7 – 12 全会話)
+    // =========================================================================
+    const DIALOGUE_DATA = [
+      // Leçon 7 - Scène 1
+      { lesson: 7, scene: 1, speaker: 'A', fr: "Bonjour ! Tu parles français ?", kana: "ボンジュール！テュ パルル フランセ？", ja: "こんにちは！君はフランス語を話しますか？", words: "Bonjour: こんにちは, Tu: 君は, parles (< parler): 話す, français: フランス語" },
+      { lesson: 7, scene: 1, speaker: 'B', fr: "Oui, je parle français. J'étudie le français à l'université. Et toi, tu parles anglais ?", kana: "ウイ、ジュ パルル フランセ。ジェテュディ ル フランセ ア リュニヴェルシテ。エ トワ、テュ パルル アングレ？", ja: "はい、フランス語を話します。大学でフランス語を勉強しています。それで君は、英語を話しますか？", words: "Oui: はい, je (J'): 私は, parle: 話す, étudie (< étudier): 勉強する, le français: フランス語を, à: 〜で, l'université: 大学, Et: そして, toi: 君(強勢形), anglais: 英語" },
+      { lesson: 7, scene: 1, speaker: 'A', fr: "Non, je ne parle pas anglais.", kana: "ノン、ジュ ヌ パルル パ アングレ。", ja: "いいえ、私は英語を話しません。", words: "Non: いいえ, je: 私は, ne... pas: 〜しない(否定), parle: 話す, anglais: 英語" },
+      // Leçon 7 - Scène 2
+      { lesson: 7, scene: 2, speaker: 'A', fr: "Où est-ce que tu habites ?", kana: "ウ エス ク テュ アビット？", ja: "君はどこに住んでいますか？", words: "Où: どこに, est-ce que: 疑問文を作る表現, tu: 君は, habites (< habiter): 住む" },
+      { lesson: 7, scene: 2, speaker: 'B', fr: "J'habite à Tokyo. Et toi ?", kana: "ジャビット ア トーキョー。エ トワ？", ja: "私は東京に住んでいます。君は？", words: "J' (< je): 私は, habite: 住む, à: 〜に(都市の前), Tokyo: 東京, Et toi ?: 君は？" },
+      // Leçon 7 - Scène 3
+      { lesson: 7, scene: 3, speaker: 'A', fr: "Tu cherches quel livre ?", kana: "テュ シェルシュ ケル リーヴル？", ja: "君はどの本を探していますか？", words: "Tu: 君は, cherches (< chercher): 探す, quel: どの、何の(男性単数), livre: 本" },
+      { lesson: 7, scene: 3, speaker: 'B', fr: "Je cherche un livre de français.", kana: "ジュ シェルシュ アン リーヴル ドゥ フランセ。", ja: "私はフランス語の本を1冊探しています。", words: "Je: 私は, cherche: 探す, un: 1つの(不定冠詞・男性), livre: 本, de: 〜の, français: フランス語" },
+      // Leçon 7 - Scène 4
+      { lesson: 7, scene: 4, speaker: 'A', fr: "Tu aimes quels fruits ?", kana: "テュ エム ケル フリュイ？", ja: "君はどんな果物が好きですか？", words: "Tu: 君は, aimes (< aimer): 好きである, quels: どの、どんな(男性複数), fruits: 果物(複数)" },
+      { lesson: 7, scene: 4, speaker: 'B', fr: "J'aime les oranges. Et toi ?", kana: "ジェム レ ゾランジュ。エ トワ？", ja: "私はオレンジが好きです。君は？", words: "J': 私は, aime: 好きである, les: 定冠詞(複数・総称), oranges: オレンジ, Et toi ?: 君は？" },
+      { lesson: 7, scene: 4, speaker: 'A', fr: "Moi, j'aime les fraises.", kana: "モワ、ジェム レ フレーズ。", ja: "私は、イチゴが好きです。", words: "Moi: 私は(強勢形), j'aime: 私は好きだ, les fraises: イチゴ" },
+      // Leçon 7 - Scène 5
+      { lesson: 7, scene: 5, speaker: 'A', fr: "Tu travailles quand ?", kana: "テュ トラヴァイユ カン？", ja: "君はいつ働いていますか？", words: "Tu: 君は, travailles (< travailler): 働く, quand: いつ" },
+      { lesson: 7, scene: 5, speaker: 'B', fr: "Je travaille lundi et mardi.", kana: "ジュ トラヴァイユ ランディ エ マルディ。", ja: "私は月曜日と火曜日に働きます。", words: "Je: 私は, travaille: 働く, lundi: 月曜日, et: と, mardi: 火曜日" },
+
+      // Leçon 8 - Scène 1
+      { lesson: 8, scene: 1, speaker: 'A', fr: "Bonjour ! Il fait beau aujourd'hui.", kana: "ボンジュール！イル フェ ボー オージュルドュイ。", ja: "こんにちは！今日はいい天気ですね。", words: "Bonjour: こんにちは, Il fait: (天気が)〜だ, beau: 良い天気の、美しい, aujourd'hui: 今日" },
+      { lesson: 8, scene: 1, speaker: 'B', fr: "Oui, il fait beau et chaud.", kana: "ウイ、イル フェ ボー エ ショー。", ja: "はい、いい天気で暑いですね。", words: "Oui: はい, il fait beau: いい天気だ, et: そして, chaud: 暑い、暖かい" },
+      // Leçon 8 - Scène 2
+      { lesson: 8, scene: 2, speaker: 'A', fr: "Demain, il fait froid ?", kana: "ドゥマン、イル フェ フロワ？", ja: "明日は寒いですか？", words: "Demain: 明日, il fait froid: 寒い, froid: 寒い" },
+      { lesson: 8, scene: 2, speaker: 'B', fr: "Non, il fait encore chaud !", kana: "ノン、イル フェ アンコール ショー！", ja: "いいえ、まだ暑いですよ！", words: "Non: いいえ, il fait: (天気が)〜だ, encore: まだ、さらに, chaud: 暑い" },
+      // Leçon 8 - Scène 3
+      { lesson: 8, scene: 3, speaker: 'A', fr: "Qu'est-ce que tu fais ce soir ?", kana: "ケス ク テュ フェ ス ソワール？", ja: "今夜は何をしますか？", words: "Qu'est-ce que: 何を, tu: 君は, fais (< faire): する, ce: この, soir: 夜、夕方, ce soir: 今夜" },
+      { lesson: 8, scene: 3, speaker: 'B', fr: "Je fais mes devoirs. Et toi ?", kana: "ジュ フェ メ ドゥヴォワール。エ トワ？", ja: "私は宿題をします。君は？", words: "Je: 私は, fais: する, mes: 私の(複数), devoirs: 宿題, Et toi ?: 君は？" },
+      { lesson: 8, scene: 3, speaker: 'A', fr: "Moi, je fais un gâteau avec ma sœur.", kana: "モワ、ジュ フェ アン ガトー アヴェック マ スール。", ja: "私は、姉（妹）とケーキを作ります。", words: "Moi: 私は, je fais: 作る, un gâteau: ケーキ, avec: 〜と一緒に, ma: 私の(女性単数), sœur: 姉、妹" },
+      // Leçon 8 - Scène 4
+      { lesson: 8, scene: 4, speaker: 'A', fr: "Tu fais les courses aujourd'hui ?", kana: "テュ フェ レ クールス オージュルドュイ？", ja: "今日、買い物に行きますか？", words: "Tu: 君は, fais les courses (< faire les courses): 買い物をする, aujourd'hui: 今日" },
+      { lesson: 8, scene: 4, speaker: 'B', fr: "Non, je fais la lessive ce matin. Et toi ?", kana: "ノン、ジュ フェ ラ レシーヴ ス マタン。エ トワ？", ja: "いいえ、今朝は洗濯をします。君は？", words: "Non: いいえ, je fais la lessive: 洗濯をする, lessive: 洗濯, ce matin: 今朝, matin: 朝, Et toi ?: 君は？" },
+      { lesson: 8, scene: 4, speaker: 'A', fr: "Moi, je fais le ménage à la maison.", kana: "モワ、ジュ フェ ル メナージュ ア ラ メゾン。", ja: "私は、家で掃除をします。", words: "Moi: 私は, je fais le ménage: 掃除をする, ménage: 家事、掃除, à la maison: 家で, maison: 家" },
+      { lesson: 8, scene: 4, speaker: 'B', fr: "Bon courage !", kana: "ボン クラージュ！", ja: "頑張って！", words: "Bon: 良い, courage: 勇気、気力, Bon courage !: 頑張って！" },
+
+      // Leçon 9 - Scène 1
+      { lesson: 9, scene: 1, speaker: 'A', fr: "Tu vas où ?", kana: "テュ ヴァ ウ？", ja: "君はどこへ行きますか？", words: "Tu: 君は, vas (< aller): 行く, où: どこへ" },
+      { lesson: 9, scene: 1, speaker: 'B', fr: "Je vais à l'école. Et toi ?", kana: "ジュ ヴェ ア レコル。エ トワ？", ja: "私は学校へ行きます。君は？", words: "Je: 私は, vais (< aller): 行く, à: 〜へ, l'école: 学校, Et toi ?: 君は？" },
+      { lesson: 9, scene: 1, speaker: 'A', fr: "Je vais au supermarché.", kana: "ジュ ヴェ オ スュペルマルシェ。", ja: "私はスーパーマーケットへ行きます。", words: "Je vais: 私は行く, au (= à + le): 〜へ, supermarché: スーパーマーケット" },
+      // Leçon 9 - Scène 2
+      { lesson: 9, scene: 2, speaker: 'A', fr: "Tu vas faire quoi demain ?", kana: "テュ ヴァ フェール クワ ドゥマン？", ja: "明日は何をする予定ですか？", words: "Tu vas + 不定詞: 〜するつもりだ(近接未来), faire: する, quoi: 何を, demain: 明日" },
+      { lesson: 9, scene: 2, speaker: 'B', fr: "Je vais aller au cinéma avec mes amis. Et toi ?", kana: "ジュ ヴェ アレ オ シネマ アヴェック メ ザミ。エ トワ？", ja: "友達と映画館に行くつもりです。君は？", words: "Je vais aller: 行くつもりだ, au cinéma: 映画館へ, avec: 〜と, mes amis: 私の友達(複数), Et toi ?: 君は？" },
+      { lesson: 9, scene: 2, speaker: 'A', fr: "Je vais étudier le français.", kana: "ジュ ヴェ エテュディエ ル フランセ。", ja: "私はフランス語を勉強するつもりです。", words: "Je vais: 〜するつもりだ, étudier: 勉強する, le français: フランス語" },
+      // Leçon 9 - Scène 3
+      { lesson: 9, scene: 3, speaker: 'A', fr: "On va au café ?", kana: "オン ヴァ オ カフェ？", ja: "カフェに行きませんか？", words: "On: 私たちは(話し言葉), va (< aller): 行く, au café: カフェへ" },
+      { lesson: 9, scene: 3, speaker: 'B', fr: "C'est une bonne idée ! On y va !", kana: "セ テュン ボン イデ！オ ニ ヴァ！", ja: "いい考えだね！行こう！", words: "C'est: それは〜だ, une: 1つの(女性), bonne: 良い(女性), idée: 考え, On y va !: そこへ行こう！(y: そこへ)" },
+      // Leçon 9 - Scène 4
+      { lesson: 9, scene: 4, speaker: 'A', fr: "Où allez-vous, monsieur ?", kana: "ウ アレ ヴ、ムッシュ？", ja: "どちらへ行かれますか、ムッシュ（お客様）？", words: "Où: どこへ, allez-vous (倒置疑問): あなたは行きますか, monsieur: 男性への敬称" },
+      { lesson: 9, scene: 4, speaker: 'B', fr: "Je vais à la gare.", kana: "ジュ ヴェ ア ラ ガール。", ja: "駅へ行きます。", words: "Je vais: 私は行く, à la: 〜へ(女性単数), gare: 駅" },
+      // Leçon 9 - Scène 5
+      { lesson: 9, scene: 5, speaker: 'A', fr: "Il y a une fête chez Anne ce soir ?", kana: "イ リ ア ユヌ フェット シェ アンヌ ス ソワール？", ja: "今夜、アンの家でパーティーがあるの？", words: "Il y a: 〜がある, une fête: パーティー、お祝い, chez: 〜の家で, Anne: アン, ce soir: 今夜" },
+      { lesson: 9, scene: 5, speaker: 'B', fr: "Oui, je vais chez elle ce soir ! On y va ensemble !", kana: "ウイ、ジュ ヴェ シェ ゼル ス ソワール！オ ニ ヴァ アンサンブル！", ja: "うん、今夜彼女の家に行くよ！一緒に行こう！", words: "Oui: はい, je vais: 行く, chez elle: 彼女の家へ(elle: 彼女), ce soir: 今夜, On y va: 行こう, ensemble: 一緒に" },
+
+      // Leçon 10 - Scène 1
+      { lesson: 10, scene: 1, speaker: 'A', fr: "Tu viens d'où ?", kana: "テュ ヴィアン ドゥ？", ja: "君はどこ出身ですか（どこから来ましたか）？", words: "Tu: 君は, viens (< venir): 来る, d' (< de): 〜から, où: どこ" },
+      { lesson: 10, scene: 1, speaker: 'B', fr: "Je viens de Lyon. Et toi ?", kana: "ジュ ヴィアン ドゥ リヨン。エ トワ？", ja: "私はリヨン出身です。君は？", words: "Je viens: 私は来る, de: 〜から, Lyon: リヨン, Et toi ?: 君は？" },
+      { lesson: 10, scene: 1, speaker: 'A', fr: "Moi, je viens de Paris.", kana: "モワ、ジュ ヴィアン ドゥ パリ。", ja: "私は、パリ出身です。", words: "Moi: 私は, je viens de: 〜出身だ, Paris: パリ" },
+      // Leçon 10 - Scène 2
+      { lesson: 10, scene: 2, speaker: 'A', fr: "Je viens de finir mes devoirs ! Et toi ?", kana: "ジュ ヴィアン ドゥ フィニール メ ドゥヴォワール！エ トワ？", ja: "宿題を終えたところだよ！君は？", words: "Je viens de + 不定詞: 〜したばかりだ(近接過去), finir: 終える, mes devoirs: 私の宿題, Et toi ?: 君は？" },
+      { lesson: 10, scene: 2, speaker: 'B', fr: "Non, pas encore...", kana: "ノン、パ ザンコール...", ja: "いや、まだだよ...。", words: "Non: いいえ, pas encore: まだ〜ない(encore: まだ)" },
+      // Leçon 10 - Scène 3
+      { lesson: 10, scene: 3, speaker: 'A', fr: "Tu viens avec nous ?", kana: "テュ ヴィアン アヴェック ヌ？", ja: "私たちと一緒に来ますか？", words: "Tu: 君は, viens (< venir): 来る, avec: 〜と一緒に, nous: 私たち" },
+      { lesson: 10, scene: 3, speaker: 'B', fr: "Oui, je viens, mais je ne reste pas longtemps.", kana: "ウイ、ジュ ヴィアン、メ ジュ ヌ レスト パ ロントン。", ja: "うん、行くよ。でも長くはいないよ。", words: "Oui: はい, je viens: 行く, mais: しかし, ne... pas: 〜しない, reste (< rester): とどまる、いる, longtemps: 長い間" },
+      // Leçon 10 - Scène 4
+      { lesson: 10, scene: 4, speaker: 'A', fr: "Tu travailles ?", kana: "テュ トラヴァイユ？", ja: "仕事（勉強）してるの？", words: "Tu: 君は, travailles (< travailler): 働く、勉強する" },
+      { lesson: 10, scene: 4, speaker: 'B', fr: "Non, je ne travaille plus, mais je fais le ménage.", kana: "ノン、ジュ ヌ トラヴァイユ プリュ、メ ジュ フェ ル メナージュ。", ja: "いいえ、もう働いていないけど、掃除をしています。", words: "Non: いいえ, ne... plus: もう〜ない, travaille: 働く, mais: しかし, je fais le ménage: 掃除をする" },
+      // Leçon 10 - Scène 5
+      { lesson: 10, scene: 5, speaker: 'A', fr: "Tu aimes ce film ?", kana: "テュ エム ス フィルム？", ja: "この映画、好き？", words: "Tu: 君は, aimes: 好きである, ce: この, film: 映画" },
+      { lesson: 10, scene: 5, speaker: 'B', fr: "Non, pas du tout.", kana: "ノン、パ デュ トゥ。", ja: "いいえ、全然（好きじゃない）。", words: "Non: いいえ, pas du tout: まったく〜ない、全然" },
+
+      // Leçon 11 - Scène 1
+      { lesson: 11, scene: 1, speaker: 'A', fr: "Bonjour !", kana: "ボンジュール！", ja: "いらっしゃいませ（こんにちは）！", words: "Bonjour: こんにちは、いらっしゃいませ" },
+      { lesson: 11, scene: 1, speaker: 'B', fr: "Bonjour ! Je voudrais un café et de l'eau, s'il vous plaît.", kana: "ボンジュール！ジュ ヴドレ アン カフェ エ ドゥ ロー、シル ヴ プレ。", ja: "こんにちは！コーヒーを1杯とお水をください。", words: "Je voudrais: 〜をいただきたいのですが(丁寧), un café: コーヒー1杯, et: と, de l': 部分冠詞, eau: 水, s'il vous plaît: お願いします" },
+      { lesson: 11, scene: 1, speaker: 'A', fr: "Avec du sucre ?", kana: "アヴェック デュ スュクル？", ja: "お砂糖はつけますか？", words: "Avec: 〜と一緒に, du: 部分冠詞(男性), sucre: 砂糖" },
+      { lesson: 11, scene: 1, speaker: 'B', fr: "Oui, un peu de sucre, s'il vous plaît.", kana: "ウイ、アン プ ドゥ スュクル、シル ヴ プレ。", ja: "はい、少し砂糖をお願いします。", words: "Oui: はい, un peu de: 少しの〜, sucre: 砂糖, s'il vous plaît: お願いします" },
+      { lesson: 11, scene: 1, speaker: 'A', fr: "Très bien.", kana: "トレ ビアン。", ja: "かしこまりました。", words: "Très: とても, bien: 良い(Très bien: かしこまりました、了解です)" },
+      // Leçon 11 - Scène 2
+      { lesson: 11, scene: 2, speaker: 'A', fr: "Tu veux de la soupe ?", kana: "テュ ヴ ドゥ ラ スープ？", ja: "スープはほしい？", words: "Tu: 君は, veux (< vouloir): ほしい、望む, de la: 部分冠詞(女性), soupe: スープ" },
+      { lesson: 11, scene: 2, speaker: 'B', fr: "Oui, je veux de la soupe et du riz.", kana: "ウイ、ジュ ヴ ドゥ ラ スープ エ デュ リ。", ja: "うん、スープとご飯がほしい。", words: "Oui: はい, je veux: 私はほしい, de la soupe: スープ, et: と, du riz: ご飯、米" },
+      { lesson: 11, scene: 2, speaker: 'A', fr: "Et un dessert ?", kana: "エ アン デセール？", ja: "それからデザートは？", words: "Et: そして, un dessert: デザート" },
+      { lesson: 11, scene: 2, speaker: 'B', fr: "Non, je ne veux pas de dessert.", kana: "ノン、ジュ ヌ ヴ パ ドゥ デセール。", ja: "いや、デザートはいらないよ。", words: "Non: いいえ, je ne veux pas: 私はほしくない, de: 否定文のde, dessert: デザート" },
+      { lesson: 11, scene: 2, speaker: 'A', fr: "D'accord.", kana: "ダコール。", ja: "わかった。", words: "D'accord: わかった、了解" },
+      // Leçon 11 - Scène 3
+      { lesson: 11, scene: 3, speaker: 'A', fr: "Bonjour !", kana: "ボンジュール！", ja: "いらっしゃいませ！", words: "Bonjour: こんにちは、いらっしゃいませ" },
+      { lesson: 11, scene: 3, speaker: 'B', fr: "Bonjour ! Je voudrais du fromage, s'il vous plaît.", kana: "ボンジュール！ジュ ヴドレ デュ フロマージュ、シル ヴ プレ。", ja: "こんにちは！チーズをください。", words: "Je voudrais: 〜をください, du fromage: チーズ, s'il vous plaît: お願いします" },
+      { lesson: 11, scene: 3, speaker: 'A', fr: "Combien ?", kana: "コンビアン？", ja: "どのくらいですか？", words: "Combien: いくら、どのくらい" },
+      { lesson: 11, scene: 3, speaker: 'B', fr: "Cent grammes de comté, s'il vous plaît.", kana: "サン グラム ドゥ コンテ、シル ヴ プレ。", ja: "コンテチーズを100グラムお願いします。", words: "Cent: 100, grammes: グラム, de: 〜の, comté: コンテ(チーズの種類), s'il vous plaît: お願いします" },
+      { lesson: 11, scene: 3, speaker: 'A', fr: "Et du jambon ?", kana: "エ デュ ジャンボン？", ja: "ハムはいかがですか？", words: "Et: そして, du jambon: ハム" },
+      { lesson: 11, scene: 3, speaker: 'B', fr: "Oui, deux cents grammes, s'il vous plaît.", kana: "ウイ、ドゥ サン グラム、シル ヴ プレ。", ja: "はい、200グラムお願いします。", words: "Oui: はい, deux cents: 200(deux: 2), grammes: グラム, s'il vous plaît: お願いします" },
+
+      // Leçon 12 - Scène 1
+      { lesson: 12, scene: 1, speaker: 'A', fr: "Tu dois finir tes devoirs avant le dîner.", kana: "テュ ドワ フィニール テ ドゥヴォワール アヴァン ル ディネ。", ja: "夕食の前に宿題を終えなければなりません。", words: "Tu dois (< devoir): 〜しなければならない, finir: 終える, tes devoirs: 君の宿題, avant: 〜の前に, le dîner: 夕食" },
+      { lesson: 12, scene: 1, speaker: 'B', fr: "D'accord, je finis vite !", kana: "ダコール、ジュ フィニ ヴィット！", ja: "わかった、すぐ終わらせるよ！", words: "D'accord: わかった, je finis (< finir): 終える, vite: 速く、すぐに" },
+      { lesson: 12, scene: 1, speaker: 'A', fr: "Et prends une douche après !", kana: "エ プラン ユヌ ドゥーシュ アプレ！", ja: "それから後でシャワーを浴びなさい！", words: "Et: そして, prends (< prendre 命令形): 〜をとる、浴びる, une douche: シャワー, après: 後で" },
+      { lesson: 12, scene: 1, speaker: 'B', fr: "Ça marche !", kana: "サ マルシュ！", ja: "了解（オッケー）！", words: "Ça: それは, marche (< marcher): 動く、うまくいく(Ça marche !: 了解！)" },
+      // Leçon 12 - Scène 2
+      { lesson: 12, scene: 2, speaker: 'A', fr: "Je vais chez un ami ce soir.", kana: "ジュ ヴェ シェ アン ナミ ス ソワール。", ja: "今夜、友達の家に行きます。", words: "Je vais: 行く, chez: 〜の家へ, un ami: 友達(男性), ce soir: 今夜" },
+      { lesson: 12, scene: 2, speaker: 'B', fr: "Très bien ! Et prends ta veste, il fait froid ce soir.", kana: "トレ ビアン！エ プラン タ ヴェスト、イル フェ フロワ ス ソワール。", ja: "いいわね！それと上着を持っていきなさい、今夜は寒いから。", words: "Très bien: いいね, prends (命令形): 持っていく, ta veste: 君の上着(ジャケット), il fait froid: 寒い, ce soir: 今夜" },
+      { lesson: 12, scene: 2, speaker: 'A', fr: "Mais je ne sais pas quelle veste prendre...", kana: "メ ジュ ヌ セ パ ケル ヴェスト プランドル...", ja: "でも、どの上着を持っていけばいいかわからないんだ...。", words: "Mais: でも, je ne sais pas (< savoir): 私はわからない, quelle: どの(女性単数), veste: 上着, prendre: 取る、持っていく" },
+      { lesson: 12, scene: 2, speaker: 'B', fr: "Alors, demande à ta copine ?", kana: "アロール、ドゥマンド ア タ コピーヌ？", ja: "じゃあ、彼女（女友達）に聞いてみたら？", words: "Alors: それでは, demande (< demander 命令形): 尋ねる、頼む, à: 〜に, ta copine: 君の女友達・彼女" },
+      // Leçon 12 - Scène 3
+      { lesson: 12, scene: 3, speaker: 'A', fr: "Qu'est-ce que tu vas faire ce week-end ?", kana: "ケス ク テュ ヴァ フェール ス ウィークエンド？", ja: "今週末は何をする予定ですか？", words: "Qu'est-ce que: 何を, tu vas faire: するつもりだ, ce week-end: 今週末" },
+      { lesson: 12, scene: 3, speaker: 'B', fr: "Je ne sais pas encore exactement. Je vais réfléchir un peu.", kana: "ジュ ヌ セ パ ザンコール エグザクトマン。ジュ ヴェ レフレシール アン プ。", ja: "まだはっきりとはわかりません。少し考えてみます。", words: "Je ne sais pas: わからない, encore: まだ, exactement: 正確に、はっきりと, Je vais réfléchir: 考えるつもりだ(réfléchir: 考える), un peu: 少し" },
+      { lesson: 12, scene: 3, speaker: 'A', fr: "Moi, je prends le train pour aller à la campagne. Tu veux venir avec moi ?", kana: "モワ、ジュ プラン ル トラン プール アレ ア ラ カンパーニュ。テュ ヴ ヴニール アヴェック モワ？", ja: "私は、田舎へ行くために電車に乗ります。私と一緒に来たいですか？", words: "Moi: 私は, je prends le train: 電車に乗る, pour: 〜するために, aller: 行く, à la campagne: 田舎へ, Tu veux: 〜したいか, venir: 来る, avec moi: 私と一緒に" },
+      { lesson: 12, scene: 3, speaker: 'B', fr: "Oui ! Avec plaisir !", kana: "ウイ！アヴェック プレジール！", ja: "はい！喜んで！", words: "Oui: はい, Avec plaisir: 喜んで(plaisir: 喜び)" },
+      // Leçon 12 - Scène 4
+      { lesson: 12, scene: 4, speaker: 'A', fr: "Viens avec moi à la boulangerie pour acheter du pain frais.", kana: "ヴィアン アヴェック モワ ア ラ ブーランジュリー プール アシュテ デュ パン フレ。", ja: "焼きたてのパンを買うために、私と一緒にパン屋さんに来て。", words: "Viens (< venir 命令形): 来て, avec moi: 私と一緒に, à la boulangerie: パン屋へ, pour: 〜するために, acheter: 買う, du pain: パン, frais: 新鮮な、焼きたての" },
+      { lesson: 12, scene: 4, speaker: 'B', fr: "D'accord ! J'adore le pain frais !", kana: "ダコール！ジャドール ル パン フレ！", ja: "いいよ！焼きたてのパンが大好きなんだ！", words: "D'accord: いいよ、了解, J'adore (< adorer): 大好きだ, le pain frais: 焼きたてのパン" }
+    ];
+
+    // 単語予測サジェスト用インデックス（フランス語・カタカナ・日本語意味）
+    const SUGGESTION_WORDS = [
+      { fr: "bonjour", kana: "ボンジュール", ja: "こんにちは" },
+      { fr: "oui", kana: "ウイ", ja: "はい" },
+      { fr: "non", kana: "ノン", ja: "いいえ" },
+      { fr: "français", kana: "フランセ", ja: "フランス語" },
+      { fr: "anglais", kana: "アングレ", ja: "英語" },
+      { fr: "parler", kana: "パルレ", ja: "話す" },
+      { fr: "étudier", kana: "エテュディエ", ja: "勉強する" },
+      { fr: "habiter", kana: "アビテ", ja: "住む" },
+      { fr: "université", kana: "ユニヴェルシテ", ja: "大学" },
+      { fr: "et toi", kana: "エ トワ", ja: "君は？" },
+      { fr: "chercher", kana: "シェルシェ", ja: "探す" },
+      { fr: "livre", kana: "リーヴル", ja: "本" },
+      { fr: "aimer", kana: "エメ", ja: "好きである" },
+      { fr: "fruits", kana: "フリュイ", ja: "果物" },
+      { fr: "oranges", kana: "オランジュ", ja: "オレンジ" },
+      { fr: "fraises", kana: "フレーズ", ja: "イチゴ" },
+      { fr: "travailler", kana: "トラヴァイエ", ja: "働く" },
+      { fr: "quand", kana: "カン", ja: "いつ" },
+      { fr: "lundi", kana: "ランディ", ja: "月曜日" },
+      { fr: "mardi", kana: "マルディ", ja: "火曜日" },
+      { fr: "il fait beau", kana: "イル フェ ボー", ja: "いい天気だ" },
+      { fr: "aujourd'hui", kana: "オージュルドュイ", ja: "今日" },
+      { fr: "chaud", kana: "ショー", ja: "暑い" },
+      { fr: "froid", kana: "フロワ", ja: "寒い" },
+      { fr: "demain", kana: "ドゥマン", ja: "明日" },
+      { fr: "ce soir", kana: "ス ソワール", ja: "今夜" },
+      { fr: "devoirs", kana: "ドゥヴォワール", ja: "宿題" },
+      { fr: "gâteau", kana: "ガトー", ja: "ケーキ" },
+      { fr: "avec", kana: "アヴェック", ja: "〜と一緒に" },
+      { fr: "courses", kana: "クールス", ja: "買い物" },
+      { fr: "lessive", kana: "レシーヴ", ja: "洗濯" },
+      { fr: "ménage", kana: "メナージュ", ja: "掃除" },
+      { fr: "maison", kana: "メゾン", ja: "家" },
+      { fr: "bon courage", kana: "ボン クラージュ", ja: "頑張って" },
+      { fr: "aller", kana: "アレ", ja: "行く" },
+      { fr: "école", kana: "エコル", ja: "学校" },
+      { fr: "supermarché", kana: "スュペルマルシェ", ja: "スーパー" },
+      { fr: "cinéma", kana: "シネマ", ja: "映画館" },
+      { fr: "café", kana: "カフェ", ja: "カフェ / コーヒー" },
+      { fr: "gare", kana: "ガール", ja: "駅" },
+      { fr: "fête", kana: "フェット", ja: "パーティー" },
+      { fr: "ensemble", kana: "アンサンブル", ja: "一緒に" },
+      { fr: "venir", kana: "ヴニール", ja: "来る" },
+      { fr: "finir", kana: "フィニール", ja: "終える" },
+      { fr: "pas encore", kana: "パ ザンコール", ja: "まだ〜ない" },
+      { fr: "longtemps", kana: "ロントン", ja: "長い間" },
+      { fr: "film", kana: "フィルム", ja: "映画" },
+      { fr: "pas du tout", kana: "パ デュ トゥ", ja: "全然〜ない" },
+      { fr: "je voudrais", kana: "ジュ ヴドレ", ja: "〜をください" },
+      { fr: "s'il vous plaît", kana: "シル ヴ プレ", ja: "お願いします" },
+      { fr: "eau", kana: "オー", ja: "水" },
+      { fr: "sucre", kana: "スュクル", ja: "砂糖" },
+      { fr: "très bien", kana: "トレ ビアン", ja: "かしこまりました" },
+      { fr: "soupe", kana: "スープ", ja: "スープ" },
+      { fr: "riz", kana: "リ", ja: "ご飯" },
+      { fr: "dessert", kana: "デセール", ja: "デザート" },
+      { fr: "d'accord", kana: "ダコール", ja: "わかった" },
+      { fr: "fromage", kana: "フロマージュ", ja: "チーズ" },
+      { fr: "jambon", kana: "ジャンボン", ja: "ハム" },
+      { fr: "combien", kana: "コンビアン", ja: "いくら / どのくらい" },
+      { fr: "dîner", kana: "ディネ", ja: "夕食" },
+      { fr: "douche", kana: "ドゥーシュ", ja: "シャワー" },
+      { fr: "ça marche", kana: "サ マルシュ", ja: "了解" },
+      { fr: "veste", kana: "ヴェスト", ja: "上着" },
+      { fr: "copine", kana: "コピーヌ", ja: "女友達・彼女" },
+      { fr: "week-end", kana: "ウィークエンド", ja: "週末" },
+      { fr: "réfléchir", kana: "レフレシール", ja: "考える" },
+      { fr: "train", kana: "トラン", ja: "電車" },
+      { fr: "campagne", kana: "カンパーニュ", ja: "田舎" },
+      { fr: "avec plaisir", kana: "アヴェック プレジール", ja: "喜んで" },
+      { fr: "boulangerie", kana: "ブーランジュリー", ja: "パン屋" },
+      { fr: "pain frais", kana: "パン フレ", ja: "焼きたてのパン" }
+    ];
+
+    // =========================================================================
+    // 3. 状態管理 & DOM要素
+    // =========================================================================
+    const state = {
+      query: '',
+      lesson: 'all'
+    };
+
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-btn');
+    const suggestionsBox = document.getElementById('suggestions-box');
+    const cardsContainer = document.getElementById('cards-container');
+    const emptyState = document.getElementById('empty-state');
+    const resultCount = document.getElementById('result-count');
+    const resetEmptyBtn = document.getElementById('reset-empty-btn');
+    const lessonTabs = document.querySelectorAll('.lesson-tab');
+
+    // =========================================================================
+    // 4. 単語予測サジェスト
+    // =========================================================================
+    function updateSuggestions() {
+      const raw = state.query;
+      if (raw.length === 0 || isWhitespaceChar(raw[raw.length - 1])) {
+        suggestionsBox.classList.add('hidden');
+        suggestionsBox.innerHTML = '';
+        return;
+      }
+
+      const parts = splitTerms(raw);
+      const lastTerm = parts.length > 0 ? parts[parts.length - 1] : '';
+      if (!lastTerm) {
+        suggestionsBox.classList.add('hidden');
+        suggestionsBox.innerHTML = '';
+        return;
+      }
+
+      const normLast = normalizeForSearch(lastTerm);
+      const pronLast = normalizePronunciation(lastTerm);
+
+      const matches = SUGGESTION_WORDS.filter(function (w) {
+        const normalHay = normalizeForSearch(w.fr + ' ' + w.kana + ' ' + w.ja);
+        if (normLast && normalHay.indexOf(normLast) !== -1) return true;
+
+        if (pronLast) {
+          let aliasTexts = '';
+          const frNorm = normalizeFrench(w.fr);
+          for (let i = 0; i < PRON_ALIAS_MAP.length; i++) {
+            const entry = PRON_ALIAS_MAP[i];
+            if (frNorm.indexOf(normalizeFrench(entry.key)) !== -1) {
+              aliasTexts += ' ' + entry.aliases.join(' ');
+            }
+          }
+          const pronHay = normalizePronunciation(w.kana + ' ' + aliasTexts);
+          if (pronHay.indexOf(pronLast) !== -1) return true;
+        }
+        return false;
+      }).slice(0, 6);
+
+      if (matches.length === 0) {
+        suggestionsBox.classList.add('hidden');
+        suggestionsBox.innerHTML = '';
+        return;
+      }
+
+      suggestionsBox.innerHTML = matches.map(function (w) {
+        return (
+          '<button type="button" data-suggest-fr="' + escapeHtml(w.fr) + '" ' +
+          'class="suggest-item w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-blue-50 active:bg-blue-100 transition">' +
+            '<div class="min-w-0">' +
+              '<span class="font-bold text-slate-900 text-sm">' + escapeHtml(w.fr) + '</span>' +
+              '<span class="text-xs font-medium text-[#002395] ml-1.5">' + escapeHtml(w.kana) + '</span>' +
+            '</div>' +
+            '<span class="text-xs text-slate-500 shrink-0 truncate max-w-[35%]">' + escapeHtml(w.ja) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      suggestionsBox.classList.remove('hidden');
+
+      suggestionsBox.querySelectorAll('.suggest-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const picked = btn.getAttribute('data-suggest-fr') || '';
+          const prefix = raw.slice(0, raw.length - lastTerm.length);
+          state.query = prefix + picked + ' ';
+          searchInput.value = state.query;
+          clearBtn.classList.remove('hidden');
+          suggestionsBox.classList.add('hidden');
+          render();
+          searchInput.blur();
+        });
+      });
+    }
+
+    // 主語の切替と直説法現在の活用（カード文中の主語・動詞を置換）
+    const SUBJECTS = [
+      { key: 'je', label: 'je', index: 0 }, { key: 'nous', label: 'nous', index: 1 },
+      { key: 'tu', label: 'tu', index: 2 }, { key: 'vous', label: 'vous', index: 3 },
+      { key: 'il', label: 'il', index: 4 }, { key: 'ils', label: 'ils', index: 5 },
+      { key: 'elle', label: 'elle', index: 4 }, { key: 'elles', label: 'elles', index: 5 }
+    ];
+    const VERBS = {
+      parler:['parle','parlons','parles','parlez','parle','parlent'], habiter:['habite','habitons','habites','habitez','habite','habitent'],
+      chercher:['cherche','cherchons','cherches','cherchez','cherche','cherchent'], aimer:['aime','aimons','aimes','aimez','aime','aiment'],
+      travailler:['travaille','travaillons','travailles','travaillez','travaille','travaillent'], étudier:['étudie','étudions','étudies','étudiez','étudie','étudient'],
+      aller:['vais','allons','vas','allez','va','vont'], être:['suis','sommes','es','êtes','est','sont'], avoir:['ai','avons','as','avez','a','ont'],
+      faire:['fais','faisons','fais','faites','fait','font'], prendre:['prends','prenons','prends','prenez','prend','prennent'],
+      venir:['viens','venons','viens','venez','vient','viennent'], vouloir:['veux','voulons','veux','voulez','veut','veulent'],
+      pouvoir:['peux','pouvons','peux','pouvez','peut','peuvent'], savoir:['sais','savons','sais','savez','sait','savent'],
+      finir:['finis','finissons','finis','finissez','finit','finissent'], boire:['bois','buvons','bois','buvez','boit','boivent'],
+      manger:['mange','mangeons','manges','mangez','mange','mangent'], dormir:['dors','dormons','dors','dormez','dort','dorment']
+    };
+    function subjectIndex(sentence) { const m=String(sentence).match(/(^|[\s(])([Jj]e|[Tt]u|[Nn]ous|[Vv]ous|[Ii]l|[Ii]ls|[Ee]lle|[Ee]lles)(?=\s|')/); if(!m)return 0; const p=m[2].toLowerCase(); return p==='je'?0:p==='nous'?1:p==='tu'?2:p==='vous'?3:(p==='il'||p==='elle')?4:5; }
+    function subjectForm(index, uppercase) { const forms = ['je','nous','tu','vous','il','ils']; const val=forms[index]; return uppercase ? val.charAt(0).toUpperCase()+val.slice(1) : val; }
+    function conjugateSentence(sentence, targetIndex) {
+      let out=sentence;
+      const pronounPattern=/(^|[\s(])([Jj]e|[Tt]u|[Nn]ous|[Vv]ous|[Ii]l|[Ii]ls|[Ee]lle|[Ee]lles)(?=\s|')/;
+      const match=out.match(pronounPattern);
+      if (!match) return out;
+      const current=match[2].toLowerCase();
+      const currentIndex=current==='je'?0:current==='nous'?1:current==='tu'?2:current==='vous'?3:(current==='il'||current==='elle')?4:5;
+      let replacement=subjectForm(targetIndex, match[2][0]===match[2][0].toUpperCase());
+      if (targetIndex===0 && /^[aeiouhàâäéèêëîïôöùûü]/i.test(out.slice(match.index+match[0].length))) replacement='j’';
+      out=out.slice(0,match.index)+match[1]+replacement+out.slice(match.index+match[0].length);
+      Object.keys(VERBS).some(function(lemma){
+        const forms=VERBS[lemma]; const old=forms[currentIndex]; const next=forms[targetIndex];
+        const re=new RegExp('(^|[^A-Za-zÀ-ÿ])'+old+'(?=[^A-Za-zÀ-ÿ]|$)','i');
+        if(re.test(out)){out=out.replace(re,function(full,prefix){return prefix+next;});return true;} return false;
+      });
+      return out;
+    }
+    function numberToFrench(n) {
+      const u=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+      function under100(x){if(x<17)return u[x];if(x<20)return 'dix-'+u[x-10];let t=Math.floor(x/10),r=x%10; if(t===7)return 'soixante-'+(r===1?'et-':'')+under100(10+r); if(t===9)return 'quatre-vingt-'+under100(10+r); let base=['','','vingt','trente','quarante','cinquante','soixante'][t]; if(t===8)return 'quatre-vingt'+(r?'-'+u[r]:'s'); return base+(r===0?'':r===1?' et un':'-'+u[r]);}
+      function under1000(x){if(x<100)return under100(x);let h=Math.floor(x/100),r=x%100;let base=h===1?'cent':u[h]+' cent';if(r===0&&h>1)base+='s';return base+(r?' '+under100(r):'');}
+      if(n<1000)return under1000(n);let th=Math.floor(n/1000),r=n%1000;return (th===1?'mille':under1000(th)+' mille')+(r?' '+under1000(r):'');
+    }
+
+    // =========================================================================
+    // 5. フィルタリング & 描画
+    // =========================================================================
+    function render() {
+      const q = state.query.trim();
+      const terms = splitTerms(q);
+
+      const filtered = DIALOGUE_DATA.map(function (item, idx) {
+        return {
+          id: idx,
+          lesson: item.lesson,
+          scene: item.scene,
+          speaker: item.speaker,
+          fr: item.fr,
+          kana: item.kana,
+          ja: item.ja,
+          words: item.words
+        };
+      }).filter(function (item) {
+        if (state.lesson !== 'all' && String(item.lesson) !== state.lesson) {
+          return false;
+        }
+        if (terms.length === 0) return true;
+
+        const haystack = normalizeForSearch(item.fr + ' ' + item.kana + ' ' + item.ja + ' ' + item.words);
+        const frNorm = normalizeFrench(item.fr);
+        let aliasTexts = '';
+        for (let i = 0; i < PRON_ALIAS_MAP.length; i++) {
+          const entry = PRON_ALIAS_MAP[i];
+          if (frNorm.indexOf(normalizeFrench(entry.key)) !== -1) {
+            aliasTexts += ' ' + entry.aliases.join(' ');
+          }
+        }
+        const pronHaystack = normalizePronunciation(item.kana + ' ' + aliasTexts);
+
+        return terms.every(function (term) {
+          const normT = normalizeForSearch(term);
+          if (normT && haystack.indexOf(normT) !== -1) return true;
+          const pronT = normalizePronunciation(term);
+          if (pronT && pronHaystack.indexOf(pronT) !== -1) return true;
+          return false;
+        });
+      });
+
+      resultCount.textContent = filtered.length + ' 件表示';
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      cardsContainer.innerHTML = filtered.map(function (item) {
+        const speakerColor = item.speaker === 'A'
+          ? 'bg-blue-50 text-[#002395] border-blue-200'
+          : 'bg-red-50 text-[#ed2939] border-red-200';
+
+        const wordBadges = item.words.split(',').map(function (w) {
+          const trimmed = w.trim();
+          if (!trimmed) return '';
+          return '<span class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-md border border-slate-200">' + highlightText(trimmed, q) + '</span>';
+        }).join(' ');
+
+        return (
+          '<article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">' +
+            '<div class="flex items-center justify-between px-3.5 sm:px-4 py-2 sm:py-2.5 bg-slate-50/80 border-b border-slate-100">' +
+              '<div class="flex items-center gap-1.5 sm:gap-2">' +
+                '<span class="text-[11px] sm:text-xs font-bold text-slate-600 bg-white px-2 py-0.5 rounded-full border border-slate-200">' +
+                  'L.' + item.lesson + '-' + item.scene +
+                '</span>' +
+                '<span class="text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full border ' + speakerColor + '">' +
+                  escapeHtml(item.speaker) +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2"><p class="text-lg sm:text-xl font-bold text-slate-900 leading-snug tracking-tight">' +
+                  highlightText(item.fr, q) +
+                '</p><select class="subject-select shrink-0 text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-slate-700" aria-label="主語を切り替え" data-original="' + escapeHtml(item.fr) + '">' +
+                  SUBJECTS.map(function (sub) { return '<option value="' + sub.index + '"' + (subjectIndex(item.fr)===sub.index?' selected':'') + '>' + sub.label + '</option>'; }).join('') +
+                '</select></div>' +
+                '<p class="text-xs sm:text-sm text-[#002395] font-medium mt-1.5">' +
+                  highlightText(item.kana, q) +
+                '</p>' +
+                '<p class="text-xs sm:text-sm text-[#002395] font-medium mt-1.5">' +
+                  highlightText(item.kana, q) +
+                '</p>' +
+              '</div>' +
+              '<div class="pt-2 border-t border-slate-100">' +
+                '<p class="text-sm sm:text-base text-slate-800 font-medium">' +
+                  highlightText(item.ja, q) +
+                '</p>' +
+                '<div class="mt-2.5 flex flex-wrap gap-1.5">' +
+                  wordBadges +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. イベントリスナー設定 & 初期描画
+    // =========================================================================
+    function updateLessonTabStyles() {
+      lessonTabs.forEach(function (tab) {
+        const isActive = tab.getAttribute('data-lesson') === state.lesson;
+        tab.className = isActive
+          ? 'lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-[#002395] text-white shadow-sm'
+          : 'lesson-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+    }
+
+    try {
+      searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.query);
+        updateSuggestions();
+        render();
+      });
+
+      searchInput.addEventListener('focus', function () {
+        if (state.query.trim()) updateSuggestions();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#search-input') && !e.target.closest('#suggestions-box')) {
+          suggestionsBox.classList.add('hidden');
+        }
+      });
+
+      clearBtn.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        suggestionsBox.classList.add('hidden');
+        searchInput.focus();
+        render();
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const val = chip.getAttribute('data-quick') || '';
+          state.query = val;
+          searchInput.value = val;
+          clearBtn.classList.remove('hidden');
+          suggestionsBox.classList.add('hidden');
+          render();
+        });
+      });
+
+      resetEmptyBtn.addEventListener('click', function () {
+        state.query = '';
+        state.lesson = 'all';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        suggestionsBox.classList.add('hidden');
+        updateLessonTabStyles();
+        render();
+      });
+
+      lessonTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.lesson = tab.getAttribute('data-lesson') || 'all';
+          updateLessonTabStyles();
+          render();
+        });
+      });
+
+      document.getElementById('number-toggle').addEventListener('click', function () { document.getElementById('number-panel').classList.toggle('hidden'); document.getElementById('number-input').focus(); });
+      document.getElementById('number-close').addEventListener('click', function () { document.getElementById('number-panel').classList.add('hidden'); });
+      document.getElementById('number-input').addEventListener('input', function (e) { const n=Number(e.target.value); document.getElementById('number-output').textContent=e.target.value===''?'':(Number.isInteger(n)&&n>=0&&n<=999999?numberToFrench(n):'0〜999,999の整数を入力してください'); });
+      cardsContainer.addEventListener('change', function (e) { if (!e.target.matches('.subject-select')) return; const card=e.target.closest('article'); const sentence=e.target.getAttribute('data-original')||''; card.querySelector('p.text-lg').textContent=conjugateSentence(sentence, Number(e.target.value)); });
+
+      // 初期描画
+      render();
+    } catch (err) {
+      console.error('Initialization error:', err);
+      if (cardsContainer) {
+        cardsContainer.innerHTML =
+          '<div class="p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700">' +
+            'アプリの読み込み中にエラーが発生しました。' +
+          '</div>';
+      }
+    }
+  </script>
+</body>
+</html>
