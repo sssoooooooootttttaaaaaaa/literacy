@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e8"><title>Parlons ! — 会話暗記 Leçon 7–12</title>
+<style>
+:root{--ink:#202b35;--muted:#68747c;--paper:#fffdf8;--bg:#f4f0e7;--blue:#173e62;--red:#b9514a;--gold:#d4a348;--line:#e6e0d4;--green:#3e7864}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic UI","Meiryo",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--blue);color:white;padding:28px max(22px,calc((100vw - 1120px)/2));position:relative;overflow:hidden}.top:after{content:"bonjour";position:absolute;right:6%;top:-25px;font:italic 110px Georgia;color:#ffffff12;pointer-events:none}.eyebrow{font-size:12px;letter-spacing:.15em;color:#e8c56e;font-weight:750}.top h1{font:600 clamp(30px,5vw,48px) Georgia,serif;margin:8px 0}.top p{margin:0;color:#d9e1e6}.wrap{max-width:1120px;margin:auto;padding:20px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 18px}.modes{display:flex;gap:8px;flex-wrap:wrap}.mode{background:transparent;border:1px solid #cfc8ba;color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:650}.mode.active{background:var(--blue);border-color:var(--blue);color:white}.filters{display:flex;gap:8px}.filters select{border:1px solid #d7d0c3;border-radius:10px;padding:10px;background:white;color:var(--ink)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,42px);box-shadow:0 10px 30px #45310d0b;min-height:370px}.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}.badge{background:#f0e7d4;border-radius:30px;padding:5px 10px;color:#66512d;font-weight:700}.speaker{font-weight:750;color:var(--red)}.prompt{font:600 clamp(25px,4vw,38px) Georgia,serif;line-height:1.45;margin:28px 0 10px}.translation{font-size:17px;line-height:1.9;color:#53616b}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:26px}.primary,.secondary,.speak{border:0;border-radius:11px;padding:12px 18px;font-weight:700}.primary{background:var(--blue);color:white}.secondary{background:#eee9df;color:var(--ink)}.speak{background:#e7f0ed;color:#245b4b}.answer{width:min(420px,100%);padding:13px 14px;border:1px solid #cbc6bc;border-radius:10px;background:white}.feedback{min-height:28px;margin-top:14px;color:var(--green);font-weight:700}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.option{text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:15px;line-height:1.55}.option:hover{border-color:var(--blue);background:#f6f8fa}.option.correct{border-color:var(--green);background:#edf6f1}.option.wrong{border-color:var(--red);background:#fff1ef}.progress{height:5px;background:#ece6db;border-radius:9px;margin-top:24px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);transition:width .2s}.word{border-bottom:1px dotted var(--red);cursor:pointer}.word:hover{background:#fff0ce}.glossbox{margin-top:15px;background:#f5f2eb;border-radius:12px;padding:13px 16px;line-height:1.8;min-height:54px}.tablehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted)}.list{display:grid;gap:12px}.row{display:grid;grid-template-columns:90px 1fr 1fr;gap:14px;padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;align-items:start}.row .prompt{font-size:21px;margin:0}.row .translation{font-size:15px}.rowmeta{font-size:12px;color:var(--muted)}.rowactions{display:flex;justify-content:flex-end;margin-top:7px}.empty{padding:50px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(max-width:650px){.options{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:7px}.top:after{font-size:65px;top:0}.filters{width:100%}.filters select{flex:1}.panel{min-height:420px}}
+</style></head><body>
+<header class="top"><div class="eyebrow">FRENCH CONVERSATION · LEÇON 7–12</div><h1>Parlons !</h1><p>会話で覚える、フランス語。聞いて、答えて、使ってみよう。</p></header>
+<main class="wrap"><div class="toolbar"><nav class="modes" aria-label="学習モード"><button class="mode active" data-mode="fill">穴埋め</button><button class="mode" data-mode="quiz">日本語訳 4択</button><button class="mode" data-mode="list">一覧で暗記</button></nav><div class="filters"><select id="lesson"><option value="all">Leçon 7–12 すべて</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select><select id="scene"><option value="all">Scène すべて</option></select></div></div><section id="stage"></section></main><footer>フランス語音声は、お使いのブラウザの音声合成機能を使います。</footer>
+<script>
+const D=[
+[7,1,'A','Bonjour ! Tu parles français ?','こんにちは！君はフランス語を話しますか？','Bonjour=こんにちは · tu=君は · parler=話す · français=フランス語'],
+[7,1,'B','Oui, je parle français. J’étudie le français à l’université. Et toi, tu parles anglais ?','はい、フランス語を話します。大学でフランス語を勉強しています。それで君は、英語を話しますか？','oui=はい · je=私は · parler=話す · étudier=勉強する · à=〜で · université=大学 · et=そして · toi=君（強勢形） · anglais=英語'],
+[7,1,'A','Non, je ne parle pas anglais.','いいえ、私は英語を話しません。','non=いいえ · ne … pas=〜しない · parler=話す · anglais=英語'],
+[7,2,'A','Où est-ce que tu habites ?','君はどこに住んでいますか？','où=どこに · est-ce que=疑問文を作る表現 · tu=君は · habiter=住む'],
+[7,2,'B','J’habite à Tokyo. Et toi ?','私は東京に住んでいます。君は？','je=私は · habiter=住む · à=〜に（都市の前） · et toi=君は？'],
+[7,3,'A','Tu cherches quel livre ?','君はどの本を探していますか？','tu=君は · chercher=探す · quel=どの（男性単数） · livre=本'],
+[7,3,'B','Je cherche un livre de français.','私はフランス語の本を1冊探しています。','je=私は · chercher=探す · un=1つの（男性） · livre=本 · de=〜の · français=フランス語'],
+[7,4,'A','Tu aimes quels fruits ?','君はどんな果物が好きですか？','tu=君は · aimer=好きである · quels=どの（男性複数） · fruits=果物'],
+[7,4,'B','J’aime les oranges. Et toi ?','私はオレンジが好きです。君は？','je=私は · aimer=好きである · les=定冠詞（複数・総称） · oranges=オレンジ'],
+[7,4,'A','Moi, j’aime les fraises.','私は、イチゴが好きです。','moi=私は（強勢形） · aimer=好きだ · les fraises=イチゴ'],
+[7,5,'A','Tu travailles quand ?','君はいつ働いていますか？','tu=君は · travailler=働く · quand=いつ'],
+[7,5,'B','Je travaille lundi et mardi.','私は月曜日と火曜日に働きます。','je=私は · travailler=働く · lundi=月曜日 · et=と · mardi=火曜日'],
+[8,1,'A','Bonjour ! Il fait beau aujourd’hui.','こんにちは！今日はいい天気ですね。','bonjour=こんにちは · il fait=（天気が）〜だ · beau=良い天気の · aujourd’hui=今日'],
+[8,1,'B','Oui, il fait beau et chaud.','はい、いい天気で暑いですね。','oui=はい · il fait beau=いい天気だ · et=そして · chaud=暑い、暖かい'],
+[8,2,'A','Demain, il fait froid ?','明日は寒いですか？','demain=明日 · il fait froid=寒い（froid=寒い）'],
+[8,2,'B','Non, il fait encore chaud !','いいえ、まだ暑いですよ！','non=いいえ · il fait=（天気が）〜だ · encore=まだ、さらに · chaud=暑い'],
+[8,3,'A','Qu’est-ce que tu fais ce soir ?','今夜は何をしますか？','qu’est-ce que=何を · tu=君は · faire=する · ce=この · soir=夜（ce soir=今夜）'],
+[8,3,'B','Je fais mes devoirs. Et toi ?','私は宿題をします。君は？','je=私は · faire=する · mes=私の（複数） · devoirs=宿題 · et toi=君は？'],
+[8,3,'A','Moi, je fais un gâteau avec ma sœur.','私は、姉（妹）とケーキを作ります。','moi=私は · faire=作る · un gâteau=ケーキ · avec=〜と一緒に · ma=私の（女性単数） · sœur=姉、妹'],
+[8,4,'A','Tu fais les courses aujourd’hui ?','今日、買い物に行きますか？','tu=君は · faire les courses=買い物をする · aujourd’hui=今日'],
+[8,4,'B','Non, je fais la lessive ce matin. Et toi ?','いいえ、今朝は洗濯をします。君は？','non=いいえ · faire la lessive=洗濯をする · ce matin=今朝 · et toi=君は？'],
+[8,4,'A','Moi, je fais le ménage à la maison.','私は、家で掃除をします。','moi=私は · faire le ménage=掃除をする · à la maison=家で'],
+[8,4,'B','Bon courage !','頑張って！','bon=良い · courage=勇気、気力 · bon courage=頑張って'],
+[9,1,'A','Tu vas où ?','君はどこへ行きますか？','tu=君は · aller=行く · où=どこへ'],
+[9,1,'B','Je vais à l’école. Et toi ?','私は学校へ行きます。君は？','je=私は · aller=行く · à=〜へ · école=学校 · et toi=君は？'],
+[9,1,'A','Je vais au supermarché.','私はスーパーマーケットへ行きます。','je vais=私は行く · au（à+le）=〜へ · supermarché=スーパーマーケット'],
+[9,2,'A','Tu vas faire quoi demain ?','明日は何をする予定ですか？','tu vas + 不定詞=〜するつもり（近接未来） · faire=する · quoi=何を · demain=明日'],
+[9,2,'B','Je vais aller au cinéma avec mes amis. Et toi ?','友達と映画館に行くつもりです。君は？','je vais aller=行くつもり · au cinéma=映画館へ · avec=〜と · mes amis=私の友達 · et toi=君は？'],
+[9,2,'A','Je vais étudier le français.','私はフランス語を勉強するつもりです。','je vais=〜するつもり · étudier=勉強する · le français=フランス語'],
+[9,3,'A','On va au café ?','カフェに行きませんか？','on=私たちは（話し言葉） · aller=行く · au café=カフェへ'],
+[9,3,'B','C’est une bonne idée ! On y va !','いい考えだね！行こう！','c’est=それは〜だ · une=1つの（女性） · bonne=良い（女性） · idée=考え · on y va=そこへ行こう'],
+[9,4,'A','Où allez-vous, monsieur ?','どちらへ行かれますか、ムッシュ（お客様）？','où=どこへ · allez-vous=あなたは行きますか（倒置疑問） · monsieur=男性への敬称'],
+[9,4,'B','Je vais à la gare.','駅へ行きます。','je vais=私は行く · à la=〜へ（女性単数） · gare=駅'],
+[9,5,'A','Il y a une fête chez Anne ce soir ?','今夜、アンの家でパーティーがあるの？','il y a=〜がある · une fête=パーティー · chez=〜の家で · ce soir=今夜'],
+[9,5,'B','Oui, je vais chez elle ce soir ! On y va ensemble !','うん、今夜彼女の家に行くよ！一緒に行こう！','oui=はい · je vais=私は行く · chez elle=彼女の家へ · ce soir=今夜 · on y va=行こう · ensemble=一緒に'],
+[10,1,'A','Tu viens d’où ?','君はどこ出身ですか（どこから来ましたか）？','tu=君は · venir=来る · de=〜から · où=どこ'],
+[10,1,'B','Je viens de Lyon. Et toi ?','私はリヨン出身です。君は？','je viens=私は来る · de=〜から · Lyon=リヨン · et toi=君は？'],
+[10,1,'A','Moi, je viens de Paris.','私は、パリ出身です。','moi=私は · je viens de=〜出身だ · Paris=パリ'],
+[10,2,'A','Je viens de finir mes devoirs ! Et toi ?','宿題を終えたところだよ！君は？','je viens de + 不定詞=〜したばかり · finir=終える · mes devoirs=私の宿題 · et toi=君は？'],
+[10,2,'B','Non, pas encore...','いや、まだだよ…。','non=いいえ · pas encore=まだ〜ない'],
+[10,3,'A','Tu viens avec nous ?','私たちと一緒に来ますか？','tu=君は · venir=来る · avec=〜と一緒に · nous=私たち'],
+[10,3,'B','Oui, je viens, mais je ne reste pas longtemps.','うん、行くよ。でも長くはいないよ。','oui=はい · venir=行く · mais=しかし · ne … pas=〜しない · rester=とどまる · longtemps=長い間'],
+[10,4,'A','Tu travailles ?','仕事（勉強）してるの？','tu=君は · travailler=働く、勉強する'],
+[10,4,'B','Non, je ne travaille plus, mais je fais le ménage.','いいえ、もう働いていないけど、掃除をしています。','non=いいえ · ne … plus=もう〜ない · travailler=働く · mais=しかし · faire le ménage=掃除をする'],
+[10,5,'A','Tu aimes ce film ?','この映画、好き？','tu=君は · aimer=好きである · ce=この · film=映画'],
+[10,5,'B','Non, pas du tout.','いいえ、全然（好きじゃない）。','non=いいえ · pas du tout=まったく〜ない、全然'],
+[11,1,'A','Bonjour !','いらっしゃいませ（こんにちは）！','bonjour=こんにちは、いらっしゃいませ'],
+[11,1,'B','Bonjour ! Je voudrais un café et de l’eau, s’il vous plaît.','こんにちは！コーヒーを1杯とお水をください。','je voudrais=〜をいただきたい（丁寧） · un café=コーヒー1杯 · et=と · de l’eau=水 · s’il vous plaît=お願いします'],
+[11,1,'A','Avec du sucre ?','お砂糖はつけますか？','avec=〜と一緒に · du=部分冠詞（男性） · sucre=砂糖'],
+[11,1,'B','Oui, un peu de sucre, s’il vous plaît.','はい、少し砂糖をお願いします。','oui=はい · un peu de=少しの〜 · sucre=砂糖 · s’il vous plaît=お願いします'],
+[11,1,'A','Très bien.','かしこまりました。','très=とても · bien=良い（très bien=かしこまりました）'],
+[11,2,'A','Tu veux de la soupe ?','スープはほしい？','tu=君は · vouloir=ほしい · de la=部分冠詞（女性） · soupe=スープ'],
+[11,2,'B','Oui, je veux de la soupe et du riz.','うん、スープとご飯がほしい。','oui=はい · je veux=私はほしい · soupe=スープ · et=と · du riz=ご飯、米'],
+[11,2,'A','Et un dessert ?','それからデザートは？','et=そして · un dessert=デザート'],
+[11,2,'B','Non, je ne veux pas de dessert.','いや、デザートはいらないよ。','non=いいえ · je ne veux pas=私はほしくない · de=否定文のde · dessert=デザート'],
+[11,2,'A','D’accord.','わかった。','d’accord=わかった、了解'],
+[11,3,'A','Bonjour !','いらっしゃいませ！','bonjour=こんにちは、いらっしゃいませ'],
+[11,3,'B','Bonjour ! Je voudrais du fromage, s’il vous plaît.','こんにちは！チーズをください。','je voudrais=〜をください · du fromage=チーズ · s’il vous plaît=お願いします'],
+[11,3,'A','Combien ?','どのくらいですか？','combien=いくら、どのくらい'],
+[11,3,'B','Cent grammes de comté, s’il vous plaît.','コンテチーズを100グラムお願いします。','cent=100 · grammes=グラム · de=〜の · comté=コンテチーズ · s’il vous plaît=お願いします'],
+[11,3,'A','Et du jambon ?','ハムはいかがですか？','et=そして · du jambon=ハム'],
+[11,3,'B','Oui, deux cents grammes, s’il vous plaît.','はい、200グラムお願いします。','oui=はい · deux cents=200 · grammes=グラム · s’il vous plaît=お願いします'],
+[12,1,'A','Tu dois finir tes devoirs avant le dîner.','夕食の前に宿題を終えなければなりません。','tu dois=君は〜しなければならない · finir=終える · tes devoirs=君の宿題 · avant=〜の前に · dîner=夕食'],
+[12,1,'B','D’accord, je finis vite !','わかった、すぐ終わらせるよ！','d’accord=わかった · je finis=私は終える · vite=速く、すぐに'],
+[12,1,'A','Et prends une douche après !','それから後でシャワーを浴びなさい！','et=そして · prends=prendreの命令形 · une douche=シャワー · après=後で'],
+[12,1,'B','Ça marche !','了解（オッケー）！','ça=それは · marcher=動く、うまくいく · ça marche=了解'],
+[12,2,'A','Je vais chez un ami ce soir.','今夜、友達の家に行きます。','je vais=私は行く · chez=〜の家へ · un ami=友達（男性） · ce soir=今夜'],
+[12,2,'B','Très bien ! Et prends ta veste, il fait froid ce soir.','いいわね！それと上着を持っていきなさい、今夜は寒いから。','très bien=いいね · prends=持っていく（命令形） · ta veste=君の上着 · il fait froid=寒い · ce soir=今夜'],
+[12,2,'A','Mais je ne sais pas quelle veste prendre...','でも、どの上着を持っていけばいいかわからないんだ…。','mais=でも · je ne sais pas=私はわからない · quelle=どの（女性単数） · veste=上着 · prendre=取る、持っていく'],
+[12,2,'B','Alors, demande à ta copine ?','じゃあ、彼女（女友達）に聞いてみたら？','alors=それでは · demande=demanderの命令形 · à=〜に · ta copine=君の女友達、彼女'],
+[12,3,'A','Qu’est-ce que tu vas faire ce week-end ?','今週末は何をする予定ですか？','qu’est-ce que=何を · tu vas faire=するつもり · ce week-end=今週末'],
+[12,3,'B','Je ne sais pas encore exactement. Je vais réfléchir un peu.','まだはっきりとはわかりません。少し考えてみます。','je ne sais pas=わからない · encore=まだ · exactement=正確に、はっきり · réfléchir=考える · un peu=少し'],
+[12,3,'A','Moi, je prends le train pour aller à la campagne. Tu veux venir avec moi ?','私は、田舎へ行くために電車に乗ります。私と一緒に来たいですか？','moi=私は · prendre le train=電車に乗る · pour=〜するために · aller=行く · à la campagne=田舎へ · tu veux=君は〜したい · venir=来る · avec moi=私と一緒に'],
+[12,3,'B','Oui ! Avec plaisir !','はい！喜んで！','oui=はい · avec plaisir=喜んで · plaisir=喜び'],
+[12,4,'A','Viens avec moi à la boulangerie pour acheter du pain frais.','焼きたてのパンを買うために、私と一緒にパン屋さんに来て。','viens=venirの命令形 · avec moi=私と一緒に · à la boulangerie=パン屋へ · pour=〜するために · acheter=買う · du pain=パン · frais=新鮮な、焼きたての'],
+[12,4,'B','D’accord ! J’adore le pain frais !','いいよ！焼きたてのパンが大好きなんだ！','d’accord=いいよ、了解 · adorer=大好きだ · le pain frais=焼きたてのパン']
+].map((x,i)=>({id:i,lesson:x[0],scene:x[1],speaker:x[2],fr:x[3],ja:x[4],gloss:x[5]}));
+let mode='fill',current=null,seen=0,correct=0,filterLesson='all',filterScene='all',masked='';const stage=document.querySelector('#stage'),lessonSel=document.querySelector('#lesson'),sceneSel=document.querySelector('#scene');
+const pool=()=>D.filter(x=>(filterLesson==='all'||x.lesson==filterLesson)&&(filterScene==='all'||x.scene==filterScene));
+function updateScenes(){let old=sceneSel.value;let scenes=[...new Set(D.filter(x=>filterLesson==='all'||x.lesson==filterLesson).map(x=>x.scene))].sort((a,b)=>a-b);sceneSel.innerHTML='<option value="all">Scène すべて</option>'+scenes.map(n=>`<option value="${n}">Scène ${n}</option>`).join('');if(scenes.includes(+old))sceneSel.value=old;}
+lessonSel.onchange=()=>{filterLesson=lessonSel.value;filterScene='all';updateScenes();render()};sceneSel.onchange=()=>{filterScene=sceneSel.value;render()};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));render()});
+function choose(){let p=pool();if(!p.length)return null;let next=p[Math.floor(Math.random()*p.length)];if(p.length>1&&current)while(next.id===current.id)next=p[Math.floor(Math.random()*p.length)];current=next;seen++;return next}
+function speech(text){if(!('speechSynthesis'in window)){alert('このブラウザでは音声合成が利用できません。');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.88;speechSynthesis.speak(u)}
+function phraseHTML(x){return x.fr.split(/(\s+|[,.!?;:’'()]+)/).map(t=>/[\p{L}À-ÿŒœ]/u.test(t)?`<span class="word" data-word="${t.replaceAll('"','&quot;')}">${t}</span>`:t).join('')}
+function header(x){return `<div class="meta"><span class="badge">Leçon ${x.lesson}</span><span>Scène ${x.scene}</span><span class="speaker">話者 ${x.speaker}</span></div>`}
+function render(){if(mode==='list')return list();let x=choose();if(!x){stage.innerHTML='<div class="empty">この条件の会話はありません。</div>';return}if(mode==='fill'){let words=x.fr.match(/[\p{L}À-ÿŒœ]+(?:[’'-][\p{L}À-ÿŒœ]+)*/gu)||[];let eligible=words.filter(w=>w.length>2);masked=eligible[Math.floor(Math.random()*eligible.length)]||words[0];let hidden=false;let text=x.fr.replace(masked,()=>{if(hidden)return masked;hidden=true;return '<span style="display:inline-block;border-bottom:3px solid #d4a348;min-width:76px;color:transparent">'+masked+'</span>'});stage.innerHTML=`<div class="panel">${header(x)}<div class="prompt">${text}</div><div class="translation">${x.ja}</div><div class="controls"><input class="answer" id="answer" autocomplete="off" placeholder="空欄に入るフランス語"><button class="primary" id="check">答え合わせ</button><button class="speak" id="listen">🔊 聞く</button><button class="secondary" id="next">次の問題 →</button></div><div class="feedback" id="feedback"></div><div class="glossbox">語句メモ：${x.gloss}</div><div class="progress"><i style="width:${Math.min(100,seen%10*10)}%"></i></div></div>`;let input=document.querySelector('#answer');document.querySelector('#check').onclick=()=>{let ok=norm(input.value)===norm(masked);document.querySelector('#feedback').textContent=ok?'正解！ '+masked:`もう一度。正解は「${masked}」`;document.querySelector('#feedback').style.color=ok?'var(--green)':'var(--red)';if(ok)correct++};input.onkeydown=e=>{if(e.key==='Enter')document.querySelector('#check').click()};document.querySelector('#listen').onclick=()=>speech(x.fr);document.querySelector('#next').onclick=render}
+else{let others=pool().filter(y=>y.id!==x.id).map(y=>y.ja);let choices=[x.ja];while(choices.length<4&&others.length){let j=Math.floor(Math.random()*others.length),s=others.splice(j,1)[0];if(!choices.includes(s))choices.push(s)}while(choices.length<4)choices.push(['もう少し考えてみます。','駅へ行きます。','今日はいい天気です。'][choices.length-1]);choices.sort(()=>Math.random()-.5);stage.innerHTML=`<div class="panel">${header(x)}<div class="prompt">${phraseHTML(x)}</div><div class="controls"><span>この会話の日本語訳を選んでください</span><button class="speak" id="listen">🔊 聞く</button></div><div class="options">${choices.map((c,i)=>`<button class="option" data-i="${i}">${c}</button>`).join('')}</div><div class="feedback" id="feedback"></div><div class="glossbox" id="gloss">単語をタップすると意味を確認できます。<br>${x.gloss}</div><div class="controls"><button class="secondary" id="next">次の問題 →</button></div></div>`;document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{let ok=b.textContent===x.ja;b.classList.add(ok?'correct':'wrong');document.querySelector('#feedback').textContent=ok?'正解！':'答え：'+x.ja;if(ok)correct++;document.querySelectorAll('.option').forEach(y=>y.disabled=true)});document.querySelector('#listen').onclick=()=>speech(x.fr);document.querySelector('#next').onclick=render;document.querySelectorAll('.word').forEach(w=>w.onclick=()=>{let token=w.dataset.word.replace(/[.,!?;:()]/g,'').toLowerCase();let found=x.gloss.split(' · ').find(g=>g.toLowerCase().startsWith(token.toLowerCase()+'='));document.querySelector('#gloss').innerHTML=`<b>${w.textContent}</b>：${found?found.split('=').slice(1).join('='):'文中で使われている語句です。'}<br><small>${x.gloss}</small>`})}}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')}
+function list(){let rows=pool();stage.innerHTML=`<div class="tablehead"><span>${rows.length}文を表示中 · フランス語の単語をタップすると意味が見られます</span><span>🔊 で音声</span></div><div class="list">${rows.map(x=>`<article class="row">${header(x)}<div><div class="prompt">${phraseHTML(x.fr)}</div><div class="glossbox">${x.gloss}</div></div><div><div class="translation">${x.ja}</div><div class="rowactions"><button class="speak" data-say="${x.id}">🔊 聞く</button></div></div></article>`).join('')}</div>`;document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speech(D[+b.dataset.say].fr));document.querySelectorAll('.word').forEach(w=>w.onclick=()=>{let row=w.closest('.row'),id=+row.querySelector('[data-say]').dataset.say,x=D[id],token=w.dataset.word.replace(/[.,!?;:()]/g,'').toLowerCase(),found=x.gloss.split(' · ').find(g=>g.toLowerCase().startsWith(token+'='));let box=row.querySelector('.glossbox');box.innerHTML=`<b>${w.textContent}</b>：${found?found.split('=').slice(1).join('='):'文中で使われている語句です。'}<br><small>${x.gloss}</small>`})}
+updateScenes();render();
+</script></body></html>
